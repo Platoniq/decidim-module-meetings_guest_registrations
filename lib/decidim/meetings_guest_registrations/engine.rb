@@ -32,6 +32,7 @@ module Decidim
       #
       # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.main")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.questions")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.settings")
       initializer "decidim_meetings_guest_registrations.admin_menu" do
         Decidim.menu :admin_meeting_registration_form_menu do |menu|
           routes = Decidim::EngineRouter.admin_proxy(meeting.component)
@@ -47,6 +48,24 @@ module Decidim
                         routes.edit_questions_meeting_registrations_form_path(meeting_id: meeting.id),
                         icon_name: "question-answer-line",
                         active: :exclusive
+
+          menu.add_item :registration_form_settings,
+                        I18n.t("settings", scope: "decidim.meetings_guest_registrations.admin.registration_form_menu"),
+                        routes.edit_meeting_registrations_form_settings_path(meeting_id: meeting.id),
+                        icon_name: "settings-4-line"
+        end
+      end
+
+      # Tabs of the registration form that the core does not have.
+      initializer "decidim_meetings_guest_registrations.admin_routes", before: :add_routing_paths do
+        Decidim::Meetings::AdminEngine.routes.prepend do
+          resources :meetings, only: [] do
+            resource :registrations, only: [] do
+              resource :form, only: [], controller: "registration_form" do
+                resource :settings, only: [:edit, :update], controller: "registration_form_settings"
+              end
+            end
+          end
         end
       end
 
@@ -88,6 +107,7 @@ module Decidim
         Decidim::Meetings::RegistrationPresenter.prepend(Decidim::MeetingsGuestRegistrations::RegistrationPresenterOverride)
         Decidim::Meetings::RegistrationSerializer.prepend(Decidim::MeetingsGuestRegistrations::RegistrationSerializerOverride)
         Decidim::Meetings::MeetingPermissions.prepend(Decidim::MeetingsGuestRegistrations::MeetingPermissionsOverride)
+        Decidim::Meetings::RegistrationsController.prepend(Decidim::MeetingsGuestRegistrations::RegistrationsControllerOverride)
         Decidim::Meetings::MeetingsController.prepend(Decidim::MeetingsGuestRegistrations::MeetingsControllerOverride)
         Decidim::Meetings::JoinMeetingButtonCell.prepend(Decidim::MeetingsGuestRegistrations::JoinMeetingButtonCellOverride)
 

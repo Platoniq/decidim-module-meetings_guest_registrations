@@ -100,4 +100,39 @@ describe "Admin manages the registration form" do
       end
     end
   end
+
+  describe "settings tab" do
+    def visit_settings
+      visit routes.edit_meeting_registrations_form_settings_path(meeting_id: meeting.id)
+    end
+
+    it "saves the registration period" do
+      visit_settings
+      expect(page).to have_css(".main-tabs-menu li.is-active", text: "Settings")
+
+      fill_in_datepicker :meeting_registrations_start_at_date, with: "01/01/2030"
+      fill_in_timepicker :meeting_registrations_start_at_time, with: "10:00"
+      fill_in_datepicker :meeting_registrations_end_at_date, with: "10/01/2030"
+      fill_in_timepicker :meeting_registrations_end_at_time, with: "20:00"
+      click_on "Save"
+
+      expect(page).to have_admin_callout("Registration form settings successfully saved.")
+      expect(meeting.reload.registrations_start_at).to be_present
+      expect(meeting.registrations_end_at).to be > meeting.registrations_start_at
+    end
+
+    it "does not accept an end before the start" do
+      visit_settings
+
+      fill_in_datepicker :meeting_registrations_start_at_date, with: "10/01/2030"
+      fill_in_timepicker :meeting_registrations_start_at_time, with: "10:00"
+      fill_in_datepicker :meeting_registrations_end_at_date, with: "01/01/2030"
+      fill_in_timepicker :meeting_registrations_end_at_time, with: "10:00"
+      click_on "Save"
+
+      expect(page).to have_admin_callout("There was a problem saving the registration form settings.")
+      expect(page).to have_content("must be after the start of the registrations")
+      expect(meeting.reload.registrations_start_at).to be_nil
+    end
+  end
 end

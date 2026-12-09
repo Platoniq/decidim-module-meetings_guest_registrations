@@ -27,11 +27,19 @@ module Decidim
       # Whether a visitor without session can register right now.
       def can_be_joined_by_guest?
         guest_registrations_allowed? &&
+          registrations_period_open? &&
           published? &&
           !withdrawn? &&
           !hidden? &&
           !started? &&
           can_participate?(nil)
+      end
+
+      # Whether the optional registration period of the meeting includes the
+      # given time. It applies to everybody, with or without an account.
+      def registrations_period_open?(time = Time.current)
+        (registrations_start_at.blank? || time >= registrations_start_at) &&
+          (registrations_end_at.blank? || time <= registrations_end_at)
       end
 
       # Whether a guest can take a place now: either a free slot or a place

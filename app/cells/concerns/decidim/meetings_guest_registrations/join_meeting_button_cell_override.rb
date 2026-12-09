@@ -4,8 +4,11 @@ module Decidim
   module MeetingsGuestRegistrations
     # Visitors without session go to the guest form when the meeting allows it.
     module JoinMeetingButtonCellOverride
+      # Outside the registration period nobody can register, so the button is
+      # not shown (unless the registrations are in another platform).
       def show
         return render if guest_registration_available?
+        return if !model.registrations_period_open? && !model.on_different_platform?
 
         super
       end

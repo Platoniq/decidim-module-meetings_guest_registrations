@@ -10,6 +10,8 @@ es:
       meeting:
         guest_registrations_enabled: Permitir a las usuarias no registradas inscribirse
           en el encuentro
+        registrations_end_at: Inscripciones aceptadas hasta
+        registrations_start_at: Inscripciones aceptadas desde
     errors:
       models:
         meeting:
@@ -17,6 +19,8 @@ es:
             guest_registrations_enabled:
               verification_required: no se puede activar porque inscribirse en este
                 encuentro requiere una verificación
+            registrations_end_at:
+              before_start: debe ser posterior al inicio de las inscripciones
   activerecord:
     errors:
       models:
@@ -26,6 +30,11 @@ es:
               user_or_guest_required: Una inscripción tiene que pertenecer a una usuaria
                 o a una persona invitada, pero no a las dos
   decidim:
+    meetings:
+      admin:
+        registration_form_settings:
+          edit:
+            title: Formulario de inscripción
     meetings_guest_registrations:
       admin:
         registration_form:
@@ -43,6 +52,19 @@ es:
         registration_form_menu:
           main: Principal
           questions: Preguntas
+          settings: Configuración
+        registration_form_settings:
+          edit:
+            registrations_end_at_help: Opcional. Después de esta fecha nadie puede
+              inscribirse, esté registrada o no.
+            registrations_start_at_help: Opcional. Antes de esta fecha nadie puede
+              inscribirse, esté registrada o no.
+            save: Guardar
+          update:
+            invalid: Ha habido un problema al guardar la configuración del formulario
+              de inscripción.
+            success: La configuración del formulario de inscripción se ha guardado
+              correctamente.
         registrations:
           form:
             guest_registrations_enabled_help: 'Si está activado, no será necesario

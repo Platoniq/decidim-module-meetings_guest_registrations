@@ -28,6 +28,7 @@ checksums = [
       "/app/presenters/decidim/meetings/registration_presenter.rb" => "afdf5f16e2c81d0d44246cffa23ca824",
       "/app/serializers/decidim/meetings/registration_serializer.rb" => "7aad7239fff78f1a6f9c78d054a2a9ef",
       "/app/permissions/decidim/meetings/meeting_permissions.rb" => "fb26a57356d1070b4eeabdc0dfd12e20",
+      "/app/controllers/decidim/meetings/registrations_controller.rb" => "9cffd5fa2bee7fc660ae1cd318dcbf9c",
       "/app/controllers/decidim/meetings/meetings_controller.rb" => "7d4e23b02b5ef49eef0a4ba45f7b1bc9",
       "/app/cells/decidim/meetings/join_meeting_button_cell.rb" => "6dcb71229b789b7ceef2736c2322fc7c",
       "/app/cells/decidim/meetings/join_meeting_button/show.erb" => "dba7e8b77e04abfe953e0a312b9106f1",

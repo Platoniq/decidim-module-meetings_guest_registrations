@@ -8,6 +8,32 @@ describe Decidim::Meetings::Meeting do
            guest_registrations_enabled: true)
   end
 
+  describe "#registrations_period_open?" do
+    it "is open without dates" do
+      expect(meeting).to be_registrations_period_open
+    end
+
+    it "is closed before the start" do
+      meeting.update!(registrations_start_at: 1.hour.from_now)
+      expect(meeting).not_to be_registrations_period_open
+    end
+
+    it "is closed after the end" do
+      meeting.update!(registrations_end_at: 1.hour.ago)
+      expect(meeting).not_to be_registrations_period_open
+    end
+
+    it "is open between the dates" do
+      meeting.update!(registrations_start_at: 1.hour.ago, registrations_end_at: 1.hour.from_now)
+      expect(meeting).to be_registrations_period_open
+    end
+
+    it "does not let guests register outside the period" do
+      meeting.update!(registrations_end_at: 1.hour.ago)
+      expect(meeting).not_to be_can_be_joined_by_guest
+    end
+  end
+
   describe "#guest_registrations_allowed?" do
     before { meeting.organization.update!(available_authorizations: ["dummy_authorization_handler"]) }
 

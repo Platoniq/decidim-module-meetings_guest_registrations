@@ -9,6 +9,8 @@ en:
           the processing of my data.
       meeting:
         guest_registrations_enabled: Allow unregistered users to register to the meeting
+        registrations_end_at: Registrations accepted until
+        registrations_start_at: Registrations accepted from
     errors:
       models:
         meeting:
@@ -16,6 +18,8 @@ en:
             guest_registrations_enabled:
               verification_required: cannot be enabled because joining this meeting
                 requires a verification
+            registrations_end_at:
+              before_start: must be after the start of the registrations
   activerecord:
     errors:
       models:
@@ -25,6 +29,11 @@ en:
               user_or_guest_required: A registration must belong to a user or to a
                 guest, but not to both
   decidim:
+    meetings:
+      admin:
+        registration_form_settings:
+          edit:
+            title: Registration form
     meetings_guest_registrations:
       admin:
         registration_form:
@@ -42,6 +51,17 @@ en:
         registration_form_menu:
           main: Main
           questions: Questions
+          settings: Settings
+        registration_form_settings:
+          edit:
+            registrations_end_at_help: Optional. After this date nobody can register,
+              with or without an account.
+            registrations_start_at_help: Optional. Before this date nobody can register,
+              with or without an account.
+            save: Save
+          update:
+            invalid: There was a problem saving the registration form settings.
+            success: Registration form settings successfully saved.
         registrations:
           form:
             guest_registrations_enabled_help: 'If enabled, it will not be necessary

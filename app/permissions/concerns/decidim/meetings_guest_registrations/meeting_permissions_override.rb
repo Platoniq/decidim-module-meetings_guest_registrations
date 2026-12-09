@@ -13,11 +13,11 @@ module Decidim
       private
 
       def can_join?
-        user.present? && super
+        user.present? && meeting.registrations_period_open? && super
       end
 
       def can_join_waitlist?
-        user.present? && super
+        user.present? && meeting.registrations_period_open? && super
       end
 
       def can_leave?

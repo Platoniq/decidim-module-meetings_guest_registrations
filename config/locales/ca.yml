@@ -10,6 +10,8 @@ ca:
       meeting:
         guest_registrations_enabled: Permet a usuàries no registrades inscriure's
           a la trobada
+        registrations_end_at: Inscripcions acceptades fins a
+        registrations_start_at: Inscripcions acceptades des de
     errors:
       models:
         meeting:
@@ -17,6 +19,8 @@ ca:
             guest_registrations_enabled:
               verification_required: no es pot activar perquè inscriure's en aquesta
                 trobada requereix una verificació
+            registrations_end_at:
+              before_start: ha de ser posterior a l'inici de les inscripcions
   activerecord:
     errors:
       models:
@@ -26,6 +30,11 @@ ca:
               user_or_guest_required: Una inscripció ha de pertànyer a una usuària
                 o a una persona convidada, però no a totes dues
   decidim:
+    meetings:
+      admin:
+        registration_form_settings:
+          edit:
+            title: Formulari d'inscripció
     meetings_guest_registrations:
       admin:
         registration_form:
@@ -43,6 +52,18 @@ ca:
         registration_form_menu:
           main: Principal
           questions: Preguntes
+          settings: Configuració
+        registration_form_settings:
+          edit:
+            registrations_end_at_help: Opcional. Després d'aquesta data ningú no s'hi
+              pot inscriure, tant si està registrada com si no.
+            registrations_start_at_help: Opcional. Abans d'aquesta data ningú no s'hi
+              pot inscriure, tant si està registrada com si no.
+            save: Desar
+          update:
+            invalid: Hi ha hagut un problema en desar la configuració del formulari
+              d'inscripció.
+            success: La configuració del formulari d'inscripció s'ha desat correctament.
         registrations:
           form:
             guest_registrations_enabled_help: 'Si està activat, no serà necessari

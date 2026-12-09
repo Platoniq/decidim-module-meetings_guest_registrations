@@ -1,0 +1,28 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render "decidim/meetings_guest_registrations/admin/registration_form/tabs_menu" %>
+
+<div class="grid-cols-1 2xl:mr-80">
+  <div class="item__edit-form pb-24">
+    <%= decidim_form_for(@form, url: meeting_registrations_form_settings_path(meeting_id: meeting.id), method: :patch, html: { id: "registration-form-settings", class: "form-defaults form" }) do |form| %>
+      <div class="form__wrapper">
+        <div class="card pt-4">
+          <div class="card-section">
+            <div class="row column">
+              <%= form.datetime_field :registrations_start_at, help_text: t("decidim.meetings_guest_registrations.admin.registration_form_settings.edit.registrations_start_at_help") %>
+            </div>
+            <div class="row column">
+              <%= form.datetime_field :registrations_end_at, help_text: t("decidim.meetings_guest_registrations.admin.registration_form_settings.edit.registrations_end_at_help") %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="item__edit-sticky">
+    <div class="item__edit-sticky-container">
+      <%= button_tag t("decidim.meetings_guest_registrations.admin.registration_form_settings.edit.save"), class: "button button__sm button__secondary", form: "registration-form-settings" %>
+    </div>
+  </div>
+</div>
