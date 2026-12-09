@@ -8,7 +8,8 @@ ca:
         tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
           de les meves dades.
       meeting:
-        guest_registrations_enabled: Permetre inscripcions sense compte
+        guest_registrations_enabled: Permet a usuàries no registrades inscriure's
+          a la trobada
     errors:
       models:
         meeting:
@@ -44,12 +45,13 @@ ca:
           questions: Preguntes
         registrations:
           form:
-            guest_registrations_enabled_help: Les persones sense compte es podran
-              inscriure amb el seu nom i correu electrònic. No es pot activar si inscriure's
-              a la trobada requereix una verificació.
-            guest_registrations_inactive: 'Les inscripcions sense compte estan activades,
-              però no funcionen: ara inscriure''s a aquesta trobada requereix una
-              verificació. Treu la verificació o desactiva l''opció.'
+            guest_registrations_enabled_help: 'Si està activat, no serà necessari
+              iniciar sessió per inscriure''s: les usuàries no registrades s''inscriuran
+              amb el seu nom i correu electrònic. No es pot activar si inscriure''s
+              a la trobada requereix una verificació.'
+            guest_registrations_inactive: 'Les inscripcions d''usuàries no registrades
+              estan activades, però no funcionen: ara inscriure''s a aquesta trobada
+              requereix una verificació. Treu la verificació o desactiva l''opció.'
         registrations_attendees:
           registration_type: Tipus
       guest_registrations:
@@ -77,8 +79,9 @@ ca:
             continua activa.
         new:
           back: Tornar a la trobada
-          intro: Et pots inscriure sense compte. Farem servir aquestes dades per gestionar
-            la teva inscripció i per contactar amb tu sobre aquesta trobada.
+          intro: Et pots inscriure sense iniciar sessió. Farem servir aquestes dades
+            per gestionar la teva inscripció i per contactar amb tu sobre aquesta
+            trobada.
           submit: Inscriure'm
           submit_waitlist: Apuntar-me a la llista d'espera
           title: Inscripció a la trobada
@@ -88,10 +91,10 @@ ca:
             i t'avisarem per correu electrònic si queda una plaça lliure.
         not_allowed:
           cancel: Aquesta inscripció ja no es pot cancel·lar.
-          create: Les inscripcions sense compte no estan disponibles en aquesta trobada.
+          create: Les usuàries no registrades no es poden inscriure a aquesta trobada.
           destroy: Aquesta inscripció ja no es pot cancel·lar.
           disable_notifications: Aquest enllaç no és vàlid per a aquesta trobada.
-          new: Les inscripcions sense compte no estan disponibles en aquesta trobada.
+          new: Les usuàries no registrades no es poden inscriure a aquesta trobada.
           notifications: Aquest enllaç no és vàlid per a aquesta trobada.
         notifications:
           body_html: 'Si les desactives, deixaràs de rebre correus sobre la trobada
@@ -148,5 +151,5 @@ ca:
         when: 'Quan:'
         where: 'On:'
       registration_type:
-        guest: Sense compte
-        user: Amb compte
+        guest: No registrada
+        user: Registrada

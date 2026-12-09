@@ -4,7 +4,7 @@
 [![[CI] Test](https://github.com/Platoniq/decidim-module-meetings_guest_registrations/actions/workflows/test.yml/badge.svg)](https://github.com/Platoniq/decidim-module-meetings_guest_registrations/actions/workflows/test.yml)
 [![Coverage Status](https://coveralls.io/repos/github/Platoniq/decidim-module-meetings_guest_registrations/badge.svg?branch=main)](https://coveralls.io/github/Platoniq/decidim-module-meetings_guest_registrations?branch=main)
 
-Registrations to Decidim meetings for people without an account.
+Registrations to Decidim meetings for unregistered users (people without an account or without a session).
 
 In the meetings that enable it, a visitor without session can register by giving their name and surname and email. Signed in participants keep using the regular Decidim flow.
 
@@ -26,7 +26,7 @@ In the meetings that enable it, a visitor without session can register by giving
 
 ## Admin
 
-In the registrations settings of a meeting there is a new option, **Allow registrations without an account** (disabled by default).
+In the registrations settings of a meeting there is a new option, **Allow unregistered users to register to the meeting** (disabled by default). Its texts follow the ones of the surveys ("Allow unregistered users to respond to the survey").
 
 The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do.
 
@@ -41,7 +41,7 @@ The registration form of a meeting has the tabs of the surveys. The "Registratio
 - **Main**: title, description and terms of service of the form (as in Decidim).
 - **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
 
-The list of registrations shows the type (with or without account), and the export includes the guest data, type and the registration form responses of guests.
+The list of registrations shows the type (registered or unregistered), and the export includes the guest data, type and the registration form responses of guests.
 
 ## Installation
 

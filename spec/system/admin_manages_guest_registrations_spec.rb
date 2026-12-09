@@ -18,7 +18,7 @@ describe "Admin manages guest registrations" do
   it "enables guest registrations" do
     visit edit_registrations_path
 
-    check "Allow registrations without an account"
+    check "Allow unregistered users to register to the meeting"
     click_on "Save"
 
     expect(page).to have_admin_callout("Meeting registrations settings successfully saved")
@@ -40,7 +40,7 @@ describe "Admin manages guest registrations" do
     it "cannot enable guest registrations" do
       visit edit_registrations_path
 
-      check "Allow registrations without an account"
+      check "Allow unregistered users to register to the meeting"
       click_on "Save"
 
       expect(page).to have_content("requires a verification")
@@ -57,7 +57,7 @@ describe "Admin manages guest registrations" do
     it "warns the admin" do
       visit edit_registrations_path
 
-      expect(page).to have_content("Registrations without an account are enabled, but they are not working")
+      expect(page).to have_content("Registrations of unregistered users are enabled, but they are not working")
     end
   end
 
@@ -80,12 +80,12 @@ describe "Admin manages guest registrations" do
       within "tr[data-id='#{guest.registration.id}']" do
         expect(page).to have_content("Ana Guest")
         expect(page).to have_content("ana@example.org")
-        expect(page).to have_content("Without account")
+        expect(page).to have_content("Unregistered")
       end
 
       within "tr[data-id='#{user_registration.id}']" do
         expect(page).to have_content(user_registration.user.name)
-        expect(page).to have_content("With account")
+        expect(page).to have_content("Registered")
       end
     end
 

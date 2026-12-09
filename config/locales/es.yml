@@ -8,7 +8,8 @@ es:
         tos_agreement: He leído y entendido la política de privacidad y acepto el
           tratamiento de mis datos.
       meeting:
-        guest_registrations_enabled: Permitir inscripciones sin cuenta
+        guest_registrations_enabled: Permitir a las usuarias no registradas inscribirse
+          en el encuentro
     errors:
       models:
         meeting:
@@ -44,12 +45,13 @@ es:
           questions: Preguntas
         registrations:
           form:
-            guest_registrations_enabled_help: Las personas sin cuenta podrán inscribirse
+            guest_registrations_enabled_help: 'Si está activado, no será necesario
+              iniciar sesión para inscribirse: las usuarias no registradas se inscribirán
               con su nombre y correo electrónico. No se puede activar si inscribirse
-              en este encuentro requiere una verificación.
-            guest_registrations_inactive: 'Las inscripciones sin cuenta están activadas,
-              pero no funcionan: ahora inscribirse en este encuentro requiere una
-              verificación. Quita la verificación o desactiva la opción.'
+              en el encuentro requiere una verificación.'
+            guest_registrations_inactive: 'Las inscripciones de usuarias no registradas
+              están activadas, pero no funcionan: ahora inscribirse en este encuentro
+              requiere una verificación. Quita la verificación o desactiva la opción.'
         registrations_attendees:
           registration_type: Tipo
       guest_registrations:
@@ -76,8 +78,8 @@ es:
             sigue activa.
         new:
           back: Volver al encuentro
-          intro: Puedes inscribirte sin cuenta. Usaremos estos datos para gestionar
-            tu inscripción y para contactar contigo sobre este encuentro.
+          intro: Puedes inscribirte sin iniciar sesión. Usaremos estos datos para
+            gestionar tu inscripción y para contactar contigo sobre este encuentro.
           submit: Inscribirme
           submit_waitlist: Apuntarme a la lista de espera
           title: Inscripción al encuentro
@@ -87,10 +89,10 @@ es:
             de espera y te avisaremos por correo electrónico si queda una plaza libre.
         not_allowed:
           cancel: Esta inscripción ya no se puede cancelar.
-          create: Las inscripciones sin cuenta no están disponibles en este encuentro.
+          create: Las usuarias no registradas no pueden inscribirse en este encuentro.
           destroy: Esta inscripción ya no se puede cancelar.
           disable_notifications: Este enlace no es válido para este encuentro.
-          new: Las inscripciones sin cuenta no están disponibles en este encuentro.
+          new: Las usuarias no registradas no pueden inscribirse en este encuentro.
           notifications: Este enlace no es válido para este encuentro.
         notifications:
           body_html: 'Si las desactivas, dejarás de recibir correos sobre el encuentro
@@ -147,5 +149,5 @@ es:
         when: 'Cuándo:'
         where: 'Dónde:'
       registration_type:
-        guest: Sin cuenta
-        user: Con cuenta
+        guest: No registrada
+        user: Registrada

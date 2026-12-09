@@ -108,7 +108,7 @@ describe "Guest registration" do
 
     visit Decidim::EngineRouter.main_proxy(component).new_meeting_guest_registration_path(meeting_id: meeting.id)
 
-    expect(page).to have_content("Registrations without an account are not available for this meeting")
+    expect(page).to have_content("Unregistered users cannot register to this meeting")
     expect(page).to have_current_path(resource_locator(meeting).path)
   end
 

@@ -8,7 +8,7 @@ en:
         tos_agreement: I have read and understood the privacy policy and I accept
           the processing of my data.
       meeting:
-        guest_registrations_enabled: Allow registrations without an account
+        guest_registrations_enabled: Allow unregistered users to register to the meeting
     errors:
       models:
         meeting:
@@ -44,12 +44,13 @@ en:
           questions: Questions
         registrations:
           form:
-            guest_registrations_enabled_help: People without an account can register
-              by giving their name and email. It cannot be enabled if joining the
-              meeting requires a verification.
-            guest_registrations_inactive: 'Registrations without an account are enabled,
-              but they are not working: joining this meeting now requires a verification.
-              Remove the verification or disable the option.'
+            guest_registrations_enabled_help: 'If enabled, it will not be necessary
+              to sign in to register: unregistered users will register by giving their
+              name and email. It cannot be enabled if joining the meeting requires
+              a verification.'
+            guest_registrations_inactive: 'Registrations of unregistered users are
+              enabled, but they are not working: joining this meeting now requires
+              a verification. Remove the verification or disable the option.'
         registrations_attendees:
           registration_type: Type
       guest_registrations:
@@ -77,7 +78,7 @@ en:
             is still active.
         new:
           back: Back to the meeting
-          intro: You can register without an account. We will use these details to
+          intro: You can register without signing in. We will use these details to
             manage your registration and to contact you about this meeting.
           submit: Register
           submit_waitlist: Join the waiting list
@@ -88,10 +89,10 @@ en:
             the waiting list and we will email you if a place becomes available.
         not_allowed:
           cancel: This registration can no longer be cancelled.
-          create: Registrations without an account are not available for this meeting.
+          create: Unregistered users cannot register to this meeting.
           destroy: This registration can no longer be cancelled.
           disable_notifications: This link is not valid for this meeting.
-          new: Registrations without an account are not available for this meeting.
+          new: Unregistered users cannot register to this meeting.
           notifications: This link is not valid for this meeting.
         notifications:
           body_html: 'If you turn them off, you will stop receiving e-mails about
@@ -150,5 +151,5 @@ en:
         when: 'When:'
         where: 'Where:'
       registration_type:
-        guest: Without account
-        user: With account
+        guest: Unregistered
+        user: Registered
