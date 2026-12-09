@@ -29,6 +29,15 @@ es:
   decidim:
     meetings_guest_registrations:
       admin:
+        registration_form:
+          edit:
+            title: Formulario de inscripción
+          edit_questions:
+            title: Formulario de inscripción
+          title: Formulario de inscripción
+        registration_form_menu:
+          main: Principal
+          questions: Preguntas
         registrations:
           form:
             guest_registrations_enabled_help: Las personas sin cuenta podrán inscribirse

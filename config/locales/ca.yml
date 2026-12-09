@@ -29,6 +29,15 @@ ca:
   decidim:
     meetings_guest_registrations:
       admin:
+        registration_form:
+          edit:
+            title: Formulari d'inscripció
+          edit_questions:
+            title: Formulari d'inscripció
+          title: Formulari d'inscripció
+        registration_form_menu:
+          main: Principal
+          questions: Preguntes
         registrations:
           form:
             guest_registrations_enabled_help: Les persones sense compte es podran

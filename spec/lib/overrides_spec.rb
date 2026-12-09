@@ -32,8 +32,17 @@ checksums = [
       "/app/cells/decidim/meetings/join_meeting_button_cell.rb" => "6dcb71229b789b7ceef2736c2322fc7c",
       "/app/cells/decidim/meetings/join_meeting_button/show.erb" => "dba7e8b77e04abfe953e0a312b9106f1",
       "/app/cells/decidim/meetings/join_meeting_button/waitlist_button.erb" => "3614f114f8a7a681b25f0f53ca466c30",
+      "/app/controllers/decidim/meetings/admin/registration_form_controller.rb" => "1ffdbd7316967edd0012b5799f5d2478",
+      "/app/views/decidim/meetings/admin/registration_form/edit_questions.html.erb" => "77534553bbd494d86c38e1f15d12891f",
+      "/app/views/decidim/meetings/admin/registrations/edit.html.erb" => "15ed510ede9ff409beb9efc12df69234",
       "/app/views/decidim/meetings/admin/registrations/_form.html.erb" => "4b149ebad06cfe37a7d25204011dd75d",
       "/app/views/decidim/meetings/admin/registrations_attendees/index.html.erb" => "0b242029f7ec2d4791c4ff4d238d88cd"
+    }
+  },
+  {
+    package: "decidim-forms",
+    files: {
+      "/app/views/decidim/forms/admin/questionnaires/edit.html.erb" => "b9b8c20db2fb116a36363b21b98736cf"
     }
   },
   {

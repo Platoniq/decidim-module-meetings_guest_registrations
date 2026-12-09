@@ -29,6 +29,15 @@ en:
   decidim:
     meetings_guest_registrations:
       admin:
+        registration_form:
+          edit:
+            title: Registration form
+          edit_questions:
+            title: Registration form
+          title: Registration form
+        registration_form_menu:
+          main: Main
+          questions: Questions
         registrations:
           form:
             guest_registrations_enabled_help: People without an account can register

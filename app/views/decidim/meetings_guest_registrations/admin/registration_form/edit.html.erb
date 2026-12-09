@@ -1,0 +1,21 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render "decidim/meetings_guest_registrations/admin/registration_form/tabs_menu" %>
+
+<% if templates_defined? && choose_template? %>
+  <%= render partial: "decidim/templates/admin/questionnaire_templates/choose", locals: { target: questionnaire, form_title: t("decidim.forms.admin.questionnaires.edit.title"), show_buttons: true } %>
+<% else %>
+  <div class="grid-cols-1 2xl:mr-80">
+    <div class="item__edit-form pb-24">
+      <%= decidim_form_for(@form, url: update_url, method: :put, html: { id: "registration-form-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
+        <%= render partial: "decidim/forms/admin/questionnaires/form", object: form %>
+      <% end %>
+    </div>
+
+    <div class="item__edit-sticky">
+      <div class="item__edit-sticky-container">
+        <%= button_tag t("save", scope: "decidim.forms.admin.questionnaires.edit"), class: "button button__sm button__secondary", form: "registration-form-form" %>
+      </div>
+    </div>
+  </div>
+<% end %>

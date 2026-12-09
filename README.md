@@ -34,6 +34,13 @@ The option cannot be enabled when the `join` or `join_waitlist` actions require 
 
 Copying a meeting copies these settings too.
 
+### Registration form
+
+The registration form of a meeting has the tabs of the surveys. The "Registration form" button of the registrations page opens it, and the "Manage questions" button is replaced by the tabs:
+
+- **Main**: title, description and terms of service of the form (as in Decidim).
+- **Questions**: the questions of the form (as in Decidim, including choosing a template).
+
 The list of registrations shows the type (with or without account), and the export includes the guest data, type and the registration form responses of guests.
 
 ## Installation
@@ -61,7 +68,10 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
 - `decidim/meetings/admin/registrations/_form`: the two new fields and the warning when they have no effect.
+- `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
 - `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
+
+The pages of the registration form use the module templates (`app/views/decidim/meetings_guest_registrations/admin/registration_form/`), which add the tabs to the core ones. `RegistrationFormController` is extended to use them and to stay in the tab after saving.
 
 Deface does not apply to cell templates, so the module owns copies of `decidim/meetings/join_meeting_button/show.erb` and `waitlist_button.erb` (`app/cells/`). They are the core templates plus one branch that takes visitors to the guest form (marked with `Added by decidim-meetings_guest_registrations`).
 

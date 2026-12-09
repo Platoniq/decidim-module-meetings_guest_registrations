@@ -26,6 +26,28 @@ module Decidim
         end
       end
 
+      # Tabs of the registration form of a meeting, as in the surveys.
+      #
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.main")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.questions")
+      initializer "decidim_meetings_guest_registrations.admin_menu" do
+        Decidim.menu :admin_meeting_registration_form_menu do |menu|
+          routes = Decidim::EngineRouter.admin_proxy(meeting.component)
+
+          menu.add_item :registration_form_main,
+                        I18n.t("main", scope: "decidim.meetings_guest_registrations.admin.registration_form_menu"),
+                        routes.edit_meeting_registrations_form_path(meeting_id: meeting.id),
+                        icon_name: "bill-line",
+                        active: :exclusive
+
+          menu.add_item :registration_form_questions,
+                        I18n.t("questions", scope: "decidim.meetings_guest_registrations.admin.registration_form_menu"),
+                        routes.edit_questions_meeting_registrations_form_path(meeting_id: meeting.id),
+                        icon_name: "question-answer-line",
+                        active: :exclusive
+        end
+      end
+
       # Our cell templates must win over the ones in decidim-meetings, but not
       # over the application ones: the path goes right before the meetings one.
       initializer "decidim_meetings_guest_registrations.cells_view_paths", after: "decidim_meetings.add_cells_view_paths" do
@@ -50,6 +72,7 @@ module Decidim
         Decidim::Meetings::Admin::ValidateRegistrationCode.prepend(Decidim::MeetingsGuestRegistrations::Admin::ValidateRegistrationCodeOverride)
         Decidim::Meetings::Admin::UpdateMeeting.prepend(Decidim::MeetingsGuestRegistrations::NotifyGuestsOnUpdateOverride)
         Decidim::Meetings::Admin::UnpublishMeeting.prepend(Decidim::MeetingsGuestRegistrations::Admin::UnpublishMeetingOverride)
+        Decidim::Meetings::Admin::RegistrationFormController.prepend(Decidim::MeetingsGuestRegistrations::Admin::RegistrationFormControllerOverride)
         Decidim::Meetings::Admin::CopyMeeting.prepend(Decidim::MeetingsGuestRegistrations::Admin::CopyMeetingOverride)
         Decidim::Meetings::UpdateMeeting.prepend(Decidim::MeetingsGuestRegistrations::NotifyGuestsOnUpdateOverride)
         Decidim::Meetings::JoinMeeting.prepend(Decidim::MeetingsGuestRegistrations::ClaimGuestRegistrationOverride)
