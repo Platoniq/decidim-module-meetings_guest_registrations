@@ -17,8 +17,7 @@ describe "Admin commands with guests" do # rubocop:disable RSpec/DescribeClass
         available_slots: 10,
         reserved_slots: 0,
         registration_terms: { en: "Terms" },
-        guest_registrations_enabled: true,
-        guest_registrations_privacy_text: { en: "Privacy" }
+        guest_registrations_enabled: true
       ).with_context(current_organization: organization, current_user: admin, meeting:)
     end
 
@@ -26,7 +25,6 @@ describe "Admin commands with guests" do # rubocop:disable RSpec/DescribeClass
       expect { described_class.call(form, meeting) }.to broadcast(:ok)
 
       expect(meeting.reload.guest_registrations_enabled).to be(true)
-      expect(meeting.guest_registrations_privacy_text["en"]).to eq("Privacy")
     end
 
     it "disables guests when registrations are disabled" do
@@ -46,13 +44,12 @@ describe "Admin commands with guests" do # rubocop:disable RSpec/DescribeClass
       )
     end
 
-    before { meeting.update!(guest_registrations_enabled: true, guest_registrations_privacy_text: { en: "Privacy" }) }
+    before { meeting.update!(guest_registrations_enabled: true) }
 
     it "copies the guest registration settings" do
       described_class.call(form, meeting) do
         on(:ok) do |copy|
           expect(copy.guest_registrations_enabled).to be(true)
-          expect(copy.guest_registrations_privacy_text["en"]).to eq("Privacy")
         end
         on(:invalid) { raise "invalid copy form: #{form.errors.full_messages}" }
       end

@@ -7,7 +7,7 @@ describe Decidim::Meetings::Permissions do
 
   let(:meeting) do
     create(:meeting, :published, :with_registrations_enabled,
-           guest_registrations_enabled: true, guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
   end
   let(:context) { { current_component: meeting.component, meeting: } }
   let(:permission_action) { Decidim::PermissionAction.new(scope: :public, action:, subject: :meeting) }

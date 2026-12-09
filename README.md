@@ -25,10 +25,9 @@ In the meetings that enable it, a visitor without session can register by giving
 
 ## Admin
 
-In the registrations settings of a meeting there are two new fields:
+In the registrations settings of a meeting there is a new option, **Allow registrations without an account** (disabled by default).
 
-- **Allow registrations without an account** (disabled by default).
-- **Data protection information**, mandatory when the option is enabled. It is shown in the guest registration form, together with the registration terms.
+The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do.
 
 The option cannot be enabled when the `join` or `join_waitlist` actions require a verification available in the organization, at component or at meeting level: a guest has no account to be verified. If a verification is added later, guest registrations stop working and the registrations settings page shows a warning.
 
@@ -67,7 +66,7 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
-- `decidim/meetings/admin/registrations/_form`: the two new fields and the warning when they have no effect.
+- `decidim/meetings/admin/registrations/_form`: the new option and the warning when it has no effect.
 - `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
 - `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
 

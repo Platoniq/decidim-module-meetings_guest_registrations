@@ -14,8 +14,7 @@ module Decidim::MeetingsGuestRegistrations
              available_slots: 1,
              reserved_slots: 0,
              registration_form_enabled: false,
-             guest_registrations_enabled: true,
-             guest_registrations_privacy_text: { en: "Privacy" })
+             guest_registrations_enabled: true)
     end
 
     before { allow(Decidim::Meetings).to receive(:waiting_list_enabled).and_return(false) }
@@ -24,7 +23,7 @@ module Decidim::MeetingsGuestRegistrations
       ActiveRecord::Base.connection_pool.with_connection do
         own_meeting = Decidim::Meetings::Meeting.find(meeting.id)
         form = GuestRegistrationForm.from_params(
-          name: "Guest", email:, privacy_agreement: "1", tos_agreement: "1"
+          name: "Guest", email:, tos_agreement: "1"
         ).with_context(current_organization: organization, meeting: own_meeting, session_token: SecureRandom.hex(8), ip_hash: "ip")
 
         described_class.call(own_meeting, form)

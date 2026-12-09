@@ -19,27 +19,17 @@ describe "Admin manages guest registrations" do
     visit edit_registrations_path
 
     check "Allow registrations without an account"
-    fill_in_i18n_editor(
-      :meeting_guest_registrations_privacy_text,
-      "#meeting-guest_registrations_privacy_text-tabs",
-      en: "Data protection",
-      es: "Protección de datos",
-      ca: "Protecció de dades"
-    )
     click_on "Save"
 
     expect(page).to have_admin_callout("Meeting registrations settings successfully saved")
     expect(meeting.reload.guest_registrations_enabled).to be(true)
   end
 
-  it "requires the privacy text" do
+  it "does not add a data protection field: the registration terms are used" do
     visit edit_registrations_path
 
-    check "Allow registrations without an account"
-    click_on "Save"
-
-    expect(page).to have_admin_callout("There was a problem saving the registration settings")
-    expect(meeting.reload.guest_registrations_enabled).to be(false)
+    expect(page).to have_no_css("#meeting-guest_registrations_privacy_text-tabs")
+    expect(page).to have_css("#meeting-registration_terms-tabs")
   end
 
   context "when joining requires a verification" do
@@ -51,7 +41,6 @@ describe "Admin manages guest registrations" do
       visit edit_registrations_path
 
       check "Allow registrations without an account"
-      fill_in_i18n_editor(:meeting_guest_registrations_privacy_text, "#meeting-guest_registrations_privacy_text-tabs", en: "Data protection")
       click_on "Save"
 
       expect(page).to have_content("requires a verification")
@@ -61,7 +50,7 @@ describe "Admin manages guest registrations" do
 
   context "when the option is enabled but a verification was added later" do
     before do
-      meeting.update!(guest_registrations_enabled: true, guest_registrations_privacy_text: { en: "Privacy" })
+      meeting.update!(guest_registrations_enabled: true)
       current_component.update!(permissions: { "join" => { "authorization_handlers" => { "dummy_authorization_handler" => {} } } })
     end
 

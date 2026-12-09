@@ -16,15 +16,13 @@ module Decidim::MeetingsGuestRegistrations
              available_slots:,
              reserved_slots: 0,
              registration_form_enabled:,
-             guest_registrations_enabled: true,
-             guest_registrations_privacy_text: { en: "Privacy" })
+             guest_registrations_enabled: true)
     end
     let(:email) { "ana@example.org" }
     let(:params) do
       {
         name: "Ana Guest",
         email:,
-        privacy_agreement: "1",
         tos_agreement: "1"
       }
     end
@@ -126,7 +124,7 @@ module Decidim::MeetingsGuestRegistrations
     end
 
     context "when the form is not valid" do
-      let(:params) { super().merge(privacy_agreement: "0") }
+      let(:params) { super().merge(tos_agreement: "0") }
 
       it { expect { subject.call }.to broadcast(:invalid_form) }
     end

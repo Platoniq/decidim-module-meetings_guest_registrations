@@ -12,8 +12,7 @@ describe "Guest registrations" do
            component:,
            available_slots:,
            reserved_slots: 0,
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
   end
   let(:router) { Decidim::EngineRouter.main_proxy(component) }
   let(:meeting_path) { Decidim::ResourceLocatorPresenter.new(meeting).path }
@@ -22,7 +21,6 @@ describe "Guest registrations" do
       guest_registration: {
         name: "Ana Guest",
         email: "ana@example.org",
-        privacy_agreement: "1",
         tos_agreement: "1"
       }
     }

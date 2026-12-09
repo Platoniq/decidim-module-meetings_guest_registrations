@@ -5,8 +5,7 @@ require "spec_helper"
 describe Decidim::Meetings::Meeting do
   subject(:meeting) do
     create(:meeting, :published, :with_registrations_enabled,
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
   end
 
   describe "#guest_registrations_allowed?" do
@@ -94,8 +93,8 @@ describe Decidim::Meetings::Meeting do
     end
   end
 
-  it "keeps the privacy text translatable" do
-    expect(meeting.guest_registrations_privacy_text["en"]).to eq("Privacy")
+  it "has no data protection text of its own" do
+    expect(meeting).not_to respond_to(:guest_registrations_privacy_text)
   end
 
   it "keeps public participants out of guests" do

@@ -5,12 +5,10 @@ en:
       guest_registration:
         email: Email
         name: Name and surname
-        privacy_agreement: I have read and accept the data protection information
-        tos_agreement: I accept the registration terms
+        tos_agreement: I have read and understood the privacy policy and I accept
+          the processing of my data.
       meeting:
         guest_registrations_enabled: Allow registrations without an account
-        guest_registrations_privacy_text: Data protection information for registrations
-          without an account
     errors:
       models:
         meeting:
@@ -52,9 +50,6 @@ en:
             guest_registrations_inactive: 'Registrations without an account are enabled,
               but they are not working: joining this meeting now requires a verification.
               Remove the verification or disable the option.'
-            guest_registrations_privacy_text_help: Mandatory when registrations without
-              an account are allowed. It is shown in the registration form for people
-              without an account.
         registrations_attendees:
           registration_type: Type
       guest_registrations:
@@ -81,11 +76,11 @@ en:
           back: Back to the meeting
           intro: You can register without an account. We will use these details to
             manage your registration and to contact you about this meeting.
-          privacy_agreement: I have read and accept the data protection information
           submit: Register
           submit_waitlist: Join the waiting list
           title: Register to the meeting
-          tos_agreement: I accept the registration terms
+          tos_agreement: I have read and understood the privacy policy and I accept
+            the processing of my data.
           waitlist_notice: There are no places left. If you register you will join
             the waiting list and we will email you if a place becomes available.
         not_allowed:

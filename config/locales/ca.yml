@@ -5,12 +5,10 @@ ca:
       guest_registration:
         email: Correu electrònic
         name: Nom i cognoms
-        privacy_agreement: He llegit i accepto la informació sobre protecció de dades
-        tos_agreement: Accepto les condicions d'inscripció
+        tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
+          de les meves dades.
       meeting:
         guest_registrations_enabled: Permetre inscripcions sense compte
-        guest_registrations_privacy_text: Informació sobre protecció de dades per
-          a les inscripcions sense compte
     errors:
       models:
         meeting:
@@ -52,9 +50,6 @@ ca:
             guest_registrations_inactive: 'Les inscripcions sense compte estan activades,
               però no funcionen: ara inscriure''s a aquesta trobada requereix una
               verificació. Treu la verificació o desactiva l''opció.'
-            guest_registrations_privacy_text_help: Obligatori si es permeten les inscripcions
-              sense compte. Es mostra al formulari d'inscripció de les persones sense
-              compte.
         registrations_attendees:
           registration_type: Tipus
       guest_registrations:
@@ -81,12 +76,11 @@ ca:
           back: Tornar a la trobada
           intro: Et pots inscriure sense compte. Farem servir aquestes dades per gestionar
             la teva inscripció i per contactar amb tu sobre aquesta trobada.
-          privacy_agreement: He llegit i accepto la informació sobre protecció de
-            dades
           submit: Inscriure'm
           submit_waitlist: Apuntar-me a la llista d'espera
           title: Inscripció a la trobada
-          tos_agreement: Accepto les condicions d'inscripció
+          tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
+            de les meves dades.
           waitlist_notice: No queden places. Si t'inscrius, entraràs a la llista d'espera
             i t'avisarem per correu electrònic si queda una plaça lliure.
         not_allowed:

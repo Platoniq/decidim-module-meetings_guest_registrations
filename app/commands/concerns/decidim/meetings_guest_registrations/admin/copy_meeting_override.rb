@@ -9,10 +9,7 @@ module Decidim
         private
 
         def fields_from_meeting
-          super.merge(
-            guest_registrations_enabled: meeting.guest_registrations_enabled,
-            guest_registrations_privacy_text: meeting.guest_registrations_privacy_text
-          )
+          super.merge(guest_registrations_enabled: meeting.guest_registrations_enabled)
         end
       end
     end

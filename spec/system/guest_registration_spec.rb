@@ -17,8 +17,7 @@ describe "Guest registration" do
            available_slots:,
            reserved_slots: 0,
            registration_terms: { en: "The registration terms" },
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "The data protection text" })
+           guest_registrations_enabled: true)
   end
 
   def visit_meeting
@@ -28,8 +27,7 @@ describe "Guest registration" do
   def fill_in_guest_form(email: "ana@example.org")
     fill_in "Name and surname", with: "Ana Guest"
     fill_in "Email", with: email
-    check "I have read and accept the data protection information"
-    check "I accept the registration terms"
+    check "I have read and understood the privacy policy and I accept the processing of my data."
   end
 
   before do
@@ -41,8 +39,8 @@ describe "Guest registration" do
     click_on "Register"
 
     expect(page).to have_content("Register to the meeting")
-    expect(page).to have_content("The data protection text")
-    expect(page).to have_content("The registration terms")
+    expect(page).to have_css(".guest-registration-form__terms input[type=checkbox]", count: 1)
+    expect(page).to have_css(".guest-registration-form__terms label + .editor-content", text: "The registration terms")
 
     fill_in_guest_form
     perform_enqueued_jobs do

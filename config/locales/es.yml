@@ -5,12 +5,10 @@ es:
       guest_registration:
         email: Correo electrónico
         name: Nombre y apellidos
-        privacy_agreement: He leído y acepto la información sobre protección de datos
-        tos_agreement: Acepto las condiciones de inscripción
+        tos_agreement: He leído y entendido la política de privacidad y acepto el
+          tratamiento de mis datos.
       meeting:
         guest_registrations_enabled: Permitir inscripciones sin cuenta
-        guest_registrations_privacy_text: Información sobre protección de datos para
-          las inscripciones sin cuenta
     errors:
       models:
         meeting:
@@ -52,9 +50,6 @@ es:
             guest_registrations_inactive: 'Las inscripciones sin cuenta están activadas,
               pero no funcionan: ahora inscribirse en este encuentro requiere una
               verificación. Quita la verificación o desactiva la opción.'
-            guest_registrations_privacy_text_help: Obligatorio si se permiten las
-              inscripciones sin cuenta. Se muestra en el formulario de inscripción
-              de las personas sin cuenta.
         registrations_attendees:
           registration_type: Tipo
       guest_registrations:
@@ -80,12 +75,11 @@ es:
           back: Volver al encuentro
           intro: Puedes inscribirte sin cuenta. Usaremos estos datos para gestionar
             tu inscripción y para contactar contigo sobre este encuentro.
-          privacy_agreement: He leído y acepto la información sobre protección de
-            datos
           submit: Inscribirme
           submit_waitlist: Apuntarme a la lista de espera
           title: Inscripción al encuentro
-          tos_agreement: Acepto las condiciones de inscripción
+          tos_agreement: He leído y entendido la política de privacidad y acepto el
+            tratamiento de mis datos.
           waitlist_notice: No quedan plazas. Si te inscribes, entrarás en la lista
             de espera y te avisaremos por correo electrónico si queda una plaza libre.
         not_allowed:

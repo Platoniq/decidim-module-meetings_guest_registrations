@@ -11,8 +11,7 @@ describe "Notifications to guests" do # rubocop:disable RSpec/DescribeClass
            component:,
            author: organization,
            start_time: 3.days.from_now,
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
   end
   let!(:guest) { create(:guest_registration, meeting:, email: "ana@example.org") }
   let!(:waiting_guest) { create(:guest_registration, meeting:, email: "waiting@example.org", status: :waiting_list) }

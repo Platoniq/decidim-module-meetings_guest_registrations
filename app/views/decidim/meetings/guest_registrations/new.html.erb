@@ -56,18 +56,12 @@
     <% end %>
 
     <div class="form__wrapper">
-      <div class="guest-registration-form__privacy">
-        <div class="editor-content">
-          <%= decidim_sanitize_editor_admin translated_attribute(meeting.guest_registrations_privacy_text) %>
-        </div>
-        <%= form.check_box :privacy_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.privacy_agreement"), required: true %>
-      </div>
-
-      <div class="guest-registration-form__terms">
+      <%# As in the surveys: the checkbox first and the terms below. %>
+      <div class="guest-registration-form__terms response-questionnaire__tos">
+        <%= form.check_box :tos_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.tos_agreement"), required: true %>
         <div class="editor-content">
           <%= decidim_sanitize_editor translated_attribute(meeting.registration_terms) %>
         </div>
-        <%= form.check_box :tos_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.tos_agreement"), required: true %>
       </div>
     </div>
 

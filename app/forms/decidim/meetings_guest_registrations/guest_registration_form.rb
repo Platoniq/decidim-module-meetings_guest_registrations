@@ -6,17 +6,16 @@ module Decidim
     #
     # It extends the questionnaire form so the meeting registration form
     # (if any) is answered in the same page. `tos_agreement` is the
-    # acceptance of the meeting registration terms.
+    # acceptance of the meeting registration terms, which hold the data
+    # protection information.
     class GuestRegistrationForm < Decidim::Forms::QuestionnaireForm
       mimic :guest_registration
 
       attribute :name, String
       attribute :email, String
-      attribute :privacy_agreement, Boolean
 
       validates :name, presence: true, length: { maximum: 150 }
       validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, length: { maximum: 254 }
-      validates :privacy_agreement, allow_nil: false, acceptance: true
 
       # Guests never appear in the public list of attendees.
       def public_participation
