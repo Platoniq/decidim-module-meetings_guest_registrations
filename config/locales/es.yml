@@ -54,7 +54,19 @@ es:
           questions: Preguntas
           settings: Configuración
         registration_form_settings:
+          destroy_registration_data:
+            success: Se han borrado los datos de inscripciones.
           edit:
+            registration_data:
+              button: Borrar datos de inscripciones
+              confirm: "¿Seguro que quieres borrar los datos de inscripciones de este
+                encuentro? Esta acción no se puede deshacer."
+              help: Borra las inscripciones de las usuarias no registradas (nombre
+                y correo electrónico) y las respuestas al formulario de inscripción
+                de todas las inscripciones. Las usuarias registradas siguen inscritas
+                y, si lo eligieron, siguen en la lista pública de asistentes. No se
+                borra nada automáticamente. Esta acción no se puede deshacer.
+              title: Borrar datos de inscripciones
             registrations_end_at_help: Opcional. Después de esta fecha nadie puede
               inscribirse, esté registrada o no.
             registrations_start_at_help: Opcional. Antes de esta fecha nadie puede
@@ -76,6 +88,10 @@ es:
               requiere una verificación. Quita la verificación o desactiva la opción.'
         registrations_attendees:
           registration_type: Tipo
+      admin_log:
+        meeting:
+          delete_registration_data: "%{user_name} ha borrado los datos de inscripciones
+            del encuentro %{resource_name} en el espacio %{space_name}"
       guest_registrations:
         cancel:
           confirm: Cancelar mi inscripción

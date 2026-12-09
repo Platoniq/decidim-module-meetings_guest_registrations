@@ -42,6 +42,8 @@ The registration form of a meeting has the tabs of the surveys. The "Registratio
 - **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
 - **Settings**: the registration period ("Registrations accepted from" and "Registrations accepted until", both optional). Outside the period nobody can register, with or without an account: the button is not shown and the forms do not accept registrations. Invitations sent by the admins are not affected.
 
+  The settings tab also has **Delete registration data**, which the admin uses when they decide (nothing is deleted automatically; the 3 months of the Decidim privacy warning are a recommendation). After a confirmation it deletes the registrations of unregistered users (name and email) and the registration form responses of every registration. Registrations of users are kept, because "Show my attendance publicly" is stored in the registration: deleting it would remove them from the public list of attendees. Guests are not e-mailed. The action is in the admin log, and the questions of the form become editable again (Decidim only lets them be edited while there are no responses).
+
 The list of registrations shows the type (registered or unregistered), and the export includes the guest data, type and the registration form responses of guests.
 
 ## Installation

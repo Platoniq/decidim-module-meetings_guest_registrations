@@ -62,7 +62,9 @@ module Decidim
           resources :meetings, only: [] do
             resource :registrations, only: [] do
               resource :form, only: [], controller: "registration_form" do
-                resource :settings, only: [:edit, :update], controller: "registration_form_settings"
+                resource :settings, only: [:edit, :update], controller: "registration_form_settings" do
+                  delete :registration_data, action: :destroy_registration_data
+                end
               end
             end
           end
@@ -104,6 +106,7 @@ module Decidim
         Decidim::Meetings::PromoteFromWaitlistJob.prepend(Decidim::MeetingsGuestRegistrations::PromoteFromWaitlistJobOverride)
         Decidim::Meetings::UpcomingMeetingNotificationJob.prepend(Decidim::MeetingsGuestRegistrations::UpcomingMeetingNotificationJobOverride)
 
+        Decidim::Meetings::AdminLog::MeetingPresenter.prepend(Decidim::MeetingsGuestRegistrations::AdminLog::MeetingPresenterOverride)
         Decidim::Meetings::RegistrationPresenter.prepend(Decidim::MeetingsGuestRegistrations::RegistrationPresenterOverride)
         Decidim::Meetings::RegistrationSerializer.prepend(Decidim::MeetingsGuestRegistrations::RegistrationSerializerOverride)
         Decidim::Meetings::MeetingPermissions.prepend(Decidim::MeetingsGuestRegistrations::MeetingPermissionsOverride)

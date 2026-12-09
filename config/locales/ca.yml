@@ -54,7 +54,19 @@ ca:
           questions: Preguntes
           settings: Configuració
         registration_form_settings:
+          destroy_registration_data:
+            success: S'han esborrat les dades d'inscripcions.
           edit:
+            registration_data:
+              button: Esborrar dades d'inscripcions
+              confirm: Segur que vols esborrar les dades d'inscripcions d'aquesta
+                trobada? Aquesta acció no es pot desfer.
+              help: Esborra les inscripcions de les usuàries no registrades (nom i
+                correu electrònic) i les respostes al formulari d'inscripció de totes
+                les inscripcions. Les usuàries registrades continuen inscrites i,
+                si ho van triar, continuen a la llista pública d'assistents. No s'esborra
+                res automàticament. Aquesta acció no es pot desfer.
+              title: Esborrar dades d'inscripcions
             registrations_end_at_help: Opcional. Després d'aquesta data ningú no s'hi
               pot inscriure, tant si està registrada com si no.
             registrations_start_at_help: Opcional. Abans d'aquesta data ningú no s'hi
@@ -75,6 +87,10 @@ ca:
               requereix una verificació. Treu la verificació o desactiva l''opció.'
         registrations_attendees:
           registration_type: Tipus
+      admin_log:
+        meeting:
+          delete_registration_data: "%{user_name} ha esborrat les dades d'inscripcions
+            de la trobada %{resource_name} de l'espai %{space_name}"
       guest_registrations:
         cancel:
           confirm: Cancel·lar la meva inscripció

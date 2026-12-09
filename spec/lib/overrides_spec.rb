@@ -25,6 +25,7 @@ checksums = [
       "/app/commands/decidim/meetings/admin/copy_meeting.rb" => "f3fafb4cc66019bb9b8c3d008636b039",
       "/app/jobs/decidim/meetings/promote_from_waitlist_job.rb" => "e282f72cf4fd40805ce6778cf8325e5f",
       "/app/jobs/decidim/meetings/upcoming_meeting_notification_job.rb" => "900cb01a7c30d6176b73c9aa2f9b35b0",
+      "/app/presenters/decidim/meetings/admin_log/meeting_presenter.rb" => "513197c76800bfe11000a949bcf7c019",
       "/app/presenters/decidim/meetings/registration_presenter.rb" => "afdf5f16e2c81d0d44246cffa23ca824",
       "/app/serializers/decidim/meetings/registration_serializer.rb" => "7aad7239fff78f1a6f9c78d054a2a9ef",
       "/app/permissions/decidim/meetings/meeting_permissions.rb" => "fb26a57356d1070b4eeabdc0dfd12e20",

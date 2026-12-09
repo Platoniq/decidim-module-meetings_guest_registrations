@@ -53,7 +53,19 @@ en:
           questions: Questions
           settings: Settings
         registration_form_settings:
+          destroy_registration_data:
+            success: The registration data has been deleted.
           edit:
+            registration_data:
+              button: Delete registration data
+              confirm: Are you sure you want to delete the registration data of this
+                meeting? This action cannot be undone.
+              help: Deletes the registrations of unregistered users (name and email)
+                and the registration form responses of every registration. Registered
+                users stay registered and, if they chose it, they stay in the public
+                list of attendees. Nothing is deleted automatically. This action cannot
+                be undone.
+              title: Delete registration data
             registrations_end_at_help: Optional. After this date nobody can register,
               with or without an account.
             registrations_start_at_help: Optional. Before this date nobody can register,
@@ -73,6 +85,10 @@ en:
               a verification. Remove the verification or disable the option.'
         registrations_attendees:
           registration_type: Type
+      admin_log:
+        meeting:
+          delete_registration_data: "%{user_name} deleted the registration data of
+            the %{resource_name} meeting on the %{space_name} space"
       guest_registrations:
         cancel:
           confirm: Cancel my registration

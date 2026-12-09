@@ -134,5 +134,28 @@ describe "Admin manages the registration form" do
       expect(page).to have_content("must be after the start of the registrations")
       expect(meeting.reload.registrations_start_at).to be_nil
     end
+
+    describe "registration data" do
+      let!(:guest) { create(:guest_registration, meeting:) }
+      let!(:registration) { create(:registration, meeting:) }
+
+      it "deletes it after a confirmation" do
+        visit_settings
+
+        accept_confirm("Are you sure you want to delete the registration data of this meeting?") do
+          within("#registration-data") { click_on "Delete registration data" }
+        end
+
+        expect(page).to have_admin_callout("The registration data has been deleted.")
+        expect(meeting.registrations.reload).to eq([registration])
+      end
+
+      it "is in the admin log" do
+        Decidim::MeetingsGuestRegistrations::Admin::DeleteRegistrationData.call(meeting, user)
+
+        visit decidim_admin.logs_path
+        expect(page).to have_content("deleted the registration data of the")
+      end
+    end
   end
 end

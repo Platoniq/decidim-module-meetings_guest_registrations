@@ -31,6 +31,19 @@ module Decidim
           end
         end
 
+        # Deletes the data collected by the registrations, when the admin asks
+        # for it. Nothing is deleted automatically.
+        def destroy_registration_data
+          enforce_permission_to(:update, :meeting, meeting:)
+
+          Decidim::MeetingsGuestRegistrations::Admin::DeleteRegistrationData.call(meeting, current_user) do
+            on(:ok) do
+              flash[:notice] = I18n.t("destroy_registration_data.success", scope: "decidim.meetings_guest_registrations.admin.registration_form_settings")
+              redirect_to edit_meeting_registrations_form_settings_path(meeting_id: meeting.id)
+            end
+          end
+        end
+
         private
 
         def meeting
