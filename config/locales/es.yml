@@ -34,6 +34,12 @@ es:
             title: Formulario de inscripción
           edit_questions:
             title: Formulario de inscripción
+          fixed_questions:
+            help: 'Las usuarias no registradas siempre responden estos dos campos
+              antes de las preguntas del formulario. No se pueden editar ni borrar,
+              y no se piden a las personas que han iniciado sesión: Decidim toma el
+              nombre y el correo electrónico de su cuenta.'
+            label: Fijo y obligatorio
           title: Formulario de inscripción
         registration_form_menu:
           main: Principal

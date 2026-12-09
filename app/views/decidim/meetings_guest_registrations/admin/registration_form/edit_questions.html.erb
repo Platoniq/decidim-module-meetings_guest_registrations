@@ -22,6 +22,10 @@
 
   <div class="grid-cols-1 2xl:mr-80">
     <div class="item__edit-form pb-24">
+      <% if meeting.guest_registrations_enabled? %>
+        <%= render "decidim/meetings_guest_registrations/admin/registration_form/fixed_questions" %>
+      <% end %>
+
       <%= decidim_form_for(@form, url: update_questions_meeting_registrations_form_path(meeting_id: meeting.id), method: :patch, html: { id: "registration-form-questions", class: "form-defaults form edit_questions_survey" }) do |form| %>
         <%= render partial: "decidim/forms/admin/questionnaires/questions_form", object: form %>
       <% end %>

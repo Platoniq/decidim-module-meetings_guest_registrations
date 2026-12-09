@@ -39,7 +39,7 @@ Copying a meeting copies these settings too.
 The registration form of a meeting has the tabs of the surveys. The "Registration form" button of the registrations page opens it, and the "Manage questions" button is replaced by the tabs:
 
 - **Main**: title, description and terms of service of the form (as in Decidim).
-- **Questions**: the questions of the form (as in Decidim, including choosing a template).
+- **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
 
 The list of registrations shows the type (with or without account), and the export includes the guest data, type and the registration form responses of guests.
 

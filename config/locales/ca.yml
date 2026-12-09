@@ -34,6 +34,12 @@ ca:
             title: Formulari d'inscripció
           edit_questions:
             title: Formulari d'inscripció
+          fixed_questions:
+            help: 'Les usuàries no registrades sempre responen aquests dos camps abans
+              de les preguntes del formulari. No es poden editar ni esborrar, i no
+              es demanen a les persones que han iniciat sessió: Decidim agafa el nom
+              i el correu electrònic del seu compte.'
+            label: Fix i obligatori
           title: Formulari d'inscripció
         registration_form_menu:
           main: Principal

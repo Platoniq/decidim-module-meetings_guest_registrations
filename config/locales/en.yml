@@ -34,6 +34,12 @@ en:
             title: Registration form
           edit_questions:
             title: Registration form
+          fixed_questions:
+            help: 'Unregistered users always answer these two fields before the questions
+              of the form. They cannot be edited or removed, and they are not asked
+              to people with a session: Decidim takes their name and email from their
+              account.'
+            label: Fixed and mandatory
           title: Registration form
         registration_form_menu:
           main: Main

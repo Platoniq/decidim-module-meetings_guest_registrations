@@ -55,4 +55,49 @@ describe "Admin manages the registration form" do
       expect(meeting.questionnaire.questions.count).to eq(1)
     end
   end
+
+  describe "fixed fields of unregistered users" do
+    def visit_questions
+      visit routes.edit_questions_meeting_registrations_form_path(meeting_id: meeting.id)
+    end
+
+    context "when unregistered users can register" do
+      before { meeting.update!(guest_registrations_enabled: true) }
+
+      it "shows the name and email above the questions, without editing controls" do
+        create(:questionnaire_question, questionnaire: meeting.questionnaire, body: { en: "Why do you come?" })
+        visit_questions
+
+        within "#guest-fixed-questions" do
+          expect(page).to have_css("[data-guest-fixed-question='name']", text: "Name and surname*")
+          expect(page).to have_css("[data-guest-fixed-question='email']", text: "Email*")
+          expect(page).to have_no_button("Remove")
+          expect(page).to have_no_css(".question--collapse")
+          expect(page).to have_no_field
+        end
+
+        expect(page).to have_css(".questionnaire-question", text: "Why do you come?")
+        question_follows = page.evaluate_script(<<~JS)
+          document.getElementById("guest-fixed-questions").compareDocumentPosition(document.querySelector(".questionnaire-question")) & Node.DOCUMENT_POSITION_FOLLOWING
+        JS
+        expect(question_follows).to be_positive
+      end
+
+      it "does not count them as questions" do
+        visit_questions
+
+        expect(page).to have_css("#guest-fixed-questions")
+        expect(page).to have_no_css(".questionnaire-question")
+        expect(meeting.questionnaire.questions).to be_empty
+      end
+    end
+
+    context "when unregistered users cannot register" do
+      it "does not show them" do
+        visit_questions
+
+        expect(page).to have_no_css("#guest-fixed-questions")
+      end
+    end
+  end
 end
