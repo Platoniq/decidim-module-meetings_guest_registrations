@@ -5,7 +5,6 @@ en:
       guest_registration:
         email: Email
         name: Name and surname
-        phone: Phone
         privacy_agreement: I have read and accept the data protection information
         tos_agreement: I accept the registration terms
       meeting:
@@ -33,8 +32,8 @@ en:
         registrations:
           form:
             guest_registrations_enabled_help: People without an account can register
-              by giving their name, email and phone. It cannot be enabled if joining
-              the meeting requires a verification.
+              by giving their name and email. It cannot be enabled if joining the
+              meeting requires a verification.
             guest_registrations_inactive: 'Registrations without an account are enabled,
               but they are not working: joining this meeting now requires a verification.
               Remove the verification or disable the option.'
@@ -42,7 +41,6 @@ en:
               an account are allowed. It is shown in the registration form for people
               without an account.
         registrations_attendees:
-          phone: Phone
           registration_type: Type
       guest_registrations:
         cancel:
@@ -68,7 +66,6 @@ en:
           back: Back to the meeting
           intro: You can register without an account. We will use these details to
             manage your registration and to contact you about this meeting.
-          phone_help: The organizers will only use it to contact you about this meeting.
           privacy_agreement: I have read and accept the data protection information
           submit: Register
           submit_waitlist: Join the waiting list

@@ -24,7 +24,6 @@ module Decidim::MeetingsGuestRegistrations
       {
         name: "Ana Guest",
         email:,
-        phone: "+34 600 123 456",
         privacy_agreement: "1",
         tos_agreement: "1"
       }

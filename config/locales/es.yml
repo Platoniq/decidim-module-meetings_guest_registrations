@@ -5,7 +5,6 @@ es:
       guest_registration:
         email: Correo electrónico
         name: Nombre y apellidos
-        phone: Teléfono
         privacy_agreement: He leído y acepto la información sobre protección de datos
         tos_agreement: Acepto las condiciones de inscripción
       meeting:
@@ -33,8 +32,8 @@ es:
         registrations:
           form:
             guest_registrations_enabled_help: Las personas sin cuenta podrán inscribirse
-              con su nombre, correo electrónico y teléfono. No se puede activar si
-              inscribirse en el encuentro requiere una verificación.
+              con su nombre y correo electrónico. No se puede activar si inscribirse
+              en este encuentro requiere una verificación.
             guest_registrations_inactive: 'Las inscripciones sin cuenta están activadas,
               pero no funcionan: ahora inscribirse en este encuentro requiere una
               verificación. Quita la verificación o desactiva la opción.'
@@ -42,7 +41,6 @@ es:
               inscripciones sin cuenta. Se muestra en el formulario de inscripción
               de las personas sin cuenta.
         registrations_attendees:
-          phone: Teléfono
           registration_type: Tipo
       guest_registrations:
         cancel:
@@ -67,8 +65,6 @@ es:
           back: Volver al encuentro
           intro: Puedes inscribirte sin cuenta. Usaremos estos datos para gestionar
             tu inscripción y para contactar contigo sobre este encuentro.
-          phone_help: Las organizadoras solo lo usarán para contactar contigo sobre
-            este encuentro.
           privacy_agreement: He leído y acepto la información sobre protección de
             datos
           submit: Inscribirme

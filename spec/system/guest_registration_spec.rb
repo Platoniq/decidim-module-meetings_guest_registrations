@@ -28,7 +28,6 @@ describe "Guest registration" do
   def fill_in_guest_form(email: "ana@example.org")
     fill_in "Name and surname", with: "Ana Guest"
     fill_in "Email", with: email
-    fill_in "Phone", with: "+34 600 123 456"
     check "I have read and accept the data protection information"
     check "I accept the registration terms"
   end

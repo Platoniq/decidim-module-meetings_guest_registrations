@@ -22,7 +22,6 @@ describe "Guest registrations" do
       guest_registration: {
         name: "Ana Guest",
         email: "ana@example.org",
-        phone: "+34 600 123 456",
         privacy_agreement: "1",
         tos_agreement: "1"
       }

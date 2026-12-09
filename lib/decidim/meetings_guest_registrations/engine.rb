@@ -37,7 +37,7 @@ module Decidim
 
       # Keep the personal data of guests out of the request logs.
       initializer "decidim_meetings_guest_registrations.filter_parameters" do |app|
-        app.config.filter_parameters += %w(guest_registration.name guest_registration.email guest_registration.phone)
+        app.config.filter_parameters += %w(guest_registration.name guest_registration.email)
       end
 
       config.to_prepare do

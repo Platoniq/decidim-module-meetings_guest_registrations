@@ -12,12 +12,10 @@ module Decidim
 
       attribute :name, String
       attribute :email, String
-      attribute :phone, String
       attribute :privacy_agreement, Boolean
 
       validates :name, presence: true, length: { maximum: 150 }
       validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, length: { maximum: 254 }
-      validates :phone, presence: true, format: { with: GuestRegistration::PHONE_FORMAT }
       validates :privacy_agreement, allow_nil: false, acceptance: true
 
       # Guests never appear in the public list of attendees.
@@ -33,10 +31,6 @@ module Decidim
       # fail ("To address may not contain CR or LF").
       def name
         super&.squish
-      end
-
-      def phone
-        super&.strip
       end
     end
   end

@@ -73,7 +73,7 @@ describe "Admin manages guest registrations" do
   end
 
   context "with guests registered" do
-    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org", phone: "+34 600 123 456") }
+    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org") }
     let!(:user_registration) { create(:registration, meeting:) }
 
     def attendees_path
@@ -84,14 +84,13 @@ describe "Admin manages guest registrations" do
       visit attendees_path
 
       headers = page.all("#meeting-invites thead th").map(&:text)
-      expect(headers.index("Phone")).to eq(headers.index("Email") + 1)
-      expect(headers.index("Type")).to eq(headers.index("Phone") + 1)
+      expect(headers).not_to include("Phone")
+      expect(headers.index("Type")).to eq(headers.index("Email") + 1)
       expect(page.all("#meeting-invites tbody tr").size).to eq(2)
 
       within "tr[data-id='#{guest.registration.id}']" do
         expect(page).to have_content("Ana Guest")
         expect(page).to have_content("ana@example.org")
-        expect(page).to have_content("+34 600 123 456")
         expect(page).to have_content("Without account")
       end
 

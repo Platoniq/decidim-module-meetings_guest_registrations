@@ -24,7 +24,7 @@ module Decidim::MeetingsGuestRegistrations
       ActiveRecord::Base.connection_pool.with_connection do
         own_meeting = Decidim::Meetings::Meeting.find(meeting.id)
         form = GuestRegistrationForm.from_params(
-          name: "Guest", email:, phone: "600123456", privacy_agreement: "1", tos_agreement: "1"
+          name: "Guest", email:, privacy_agreement: "1", tos_agreement: "1"
         ).with_context(current_organization: organization, meeting: own_meeting, session_token: SecureRandom.hex(8), ip_hash: "ip")
 
         described_class.call(own_meeting, form)

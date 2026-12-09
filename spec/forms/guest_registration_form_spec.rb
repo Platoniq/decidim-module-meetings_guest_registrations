@@ -8,7 +8,7 @@ module Decidim::MeetingsGuestRegistrations
 
     let(:meeting) { create(:meeting, :published, :with_registrations_enabled) }
     let(:params) do
-      { name: " Ana ", email: " ANA@Example.org ", phone: "600 123 456", privacy_agreement: "1", tos_agreement: "1", public_participation: "1" }
+      { name: " Ana ", email: " ANA@Example.org ", privacy_agreement: "1", tos_agreement: "1", public_participation: "1" }
     end
 
     it { is_expected.to be_valid }
@@ -28,7 +28,7 @@ module Decidim::MeetingsGuestRegistrations
       expect(form.public_participation).to be(false)
     end
 
-    [:name, :email, :phone].each do |attribute|
+    [:name, :email].each do |attribute|
       it "requires #{attribute}" do
         params[attribute] = ""
         expect(form).not_to be_valid

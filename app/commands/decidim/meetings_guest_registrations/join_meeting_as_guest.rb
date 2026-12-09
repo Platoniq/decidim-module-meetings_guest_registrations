@@ -78,7 +78,6 @@ module Decidim
           meeting:,
           name: form.name,
           email: form.email,
-          phone: form.phone,
           locale: I18n.locale.to_s,
           session_token: form.context.session_token
         )

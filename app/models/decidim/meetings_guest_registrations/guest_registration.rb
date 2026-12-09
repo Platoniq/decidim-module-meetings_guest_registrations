@@ -8,8 +8,6 @@ module Decidim
     class GuestRegistration < ApplicationRecord
       include Decidim::RecordEncryptor
 
-      PHONE_FORMAT = /\A\+?[0-9][0-9\s().-]{5,24}\z/
-
       self.table_name = "decidim_meetings_guest_registrations"
 
       belongs_to :registration,
@@ -22,14 +20,12 @@ module Decidim
 
       encrypt_attribute :name, type: :string
       encrypt_attribute :email, type: :string
-      encrypt_attribute :phone, type: :string
 
       before_validation :normalize_personal_data
       before_validation :compute_email_digest
 
-      validates :name, :email, :phone, :locale, :session_token, presence: true
+      validates :name, :email, :locale, :session_token, presence: true
       validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
-      validates :phone, format: { with: PHONE_FORMAT }, allow_blank: true
       validates :email_digest, uniqueness: { scope: :decidim_meeting_id }, allow_blank: true
 
       # The token embeds the record id and the email digest, so it stops being
@@ -71,7 +67,6 @@ module Decidim
       def normalize_personal_data
         self.name = name.squish if name.is_a?(String)
         self.email = email.strip if email.is_a?(String)
-        self.phone = phone.strip if phone.is_a?(String)
       end
 
       def compute_email_digest

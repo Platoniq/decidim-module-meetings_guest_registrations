@@ -28,7 +28,6 @@
 
       <%= form.text_field :name, autocomplete: "name", required: true %>
       <%= form.email_field :email, autocomplete: "email", required: true %>
-      <%= form.text_field :phone, type: "tel", autocomplete: "tel", required: true, help_text: t("decidim.meetings_guest_registrations.guest_registrations.new.phone_help") %>
     </div>
 
     <% if questionnaire_required? %>

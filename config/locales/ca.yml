@@ -5,7 +5,6 @@ ca:
       guest_registration:
         email: Correu electrònic
         name: Nom i cognoms
-        phone: Telèfon
         privacy_agreement: He llegit i accepto la informació sobre protecció de dades
         tos_agreement: Accepto les condicions d'inscripció
       meeting:
@@ -33,8 +32,8 @@ ca:
         registrations:
           form:
             guest_registrations_enabled_help: Les persones sense compte es podran
-              inscriure amb el seu nom, correu electrònic i telèfon. No es pot activar
-              si inscriure's a la trobada requereix una verificació.
+              inscriure amb el seu nom i correu electrònic. No es pot activar si inscriure's
+              a la trobada requereix una verificació.
             guest_registrations_inactive: 'Les inscripcions sense compte estan activades,
               però no funcionen: ara inscriure''s a aquesta trobada requereix una
               verificació. Treu la verificació o desactiva l''opció.'
@@ -42,7 +41,6 @@ ca:
               sense compte. Es mostra al formulari d'inscripció de les persones sense
               compte.
         registrations_attendees:
-          phone: Telèfon
           registration_type: Tipus
       guest_registrations:
         cancel:
@@ -68,8 +66,6 @@ ca:
           back: Tornar a la trobada
           intro: Et pots inscriure sense compte. Farem servir aquestes dades per gestionar
             la teva inscripció i per contactar amb tu sobre aquesta trobada.
-          phone_help: Les organitzadores només el faran servir per contactar amb tu
-            sobre aquesta trobada.
           privacy_agreement: He llegit i accepto la informació sobre protecció de
             dades
           submit: Inscriure'm

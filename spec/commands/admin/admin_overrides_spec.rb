@@ -111,7 +111,7 @@ describe "Admin commands with guests" do # rubocop:disable RSpec/DescribeClass
       data = described_class.new(registration).serialize
 
       expect(data[:user]).to eq(name: guest.name, email: guest.email)
-      expect(data[:phone]).to eq(guest.phone)
+      expect(data).not_to have_key(:phone)
       expect(data[:registration_type]).to eq("guest")
     end
 
@@ -119,7 +119,6 @@ describe "Admin commands with guests" do # rubocop:disable RSpec/DescribeClass
       data = described_class.new(user_registration).serialize
 
       expect(data[:user]).to eq(name: user_registration.user.name, email: user_registration.user.email)
-      expect(data[:phone]).to be_nil
       expect(data[:registration_type]).to eq("user")
     end
 

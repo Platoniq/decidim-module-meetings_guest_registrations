@@ -6,7 +6,7 @@
 
 Registrations to Decidim meetings for people without an account.
 
-In the meetings that enable it, a visitor without session can register by giving their name and surname, email and phone. Signed in participants keep using the regular Decidim flow.
+In the meetings that enable it, a visitor without session can register by giving their name and surname and email. Signed in participants keep using the regular Decidim flow.
 
 ## How it works
 
@@ -20,7 +20,7 @@ In the meetings that enable it, a visitor without session can register by giving
 - While the component or the participatory space is unpublished, the changes and the reminder are not sent (the same filter Decidim applies to followers). It is taken as temporary: no cancellation is sent. The e-mails about the guest's own registration are still sent (for example, the place after leaving the waiting list), as Decidim does for users.
 - Unpublishing a meeting cancels it for guests, also while its component or space is unpublished: they get the cancellation e-mail and their registrations are deleted. If the meeting is published again, they have to register again.
 - The cancellation link uses `generates_token_for`; it stops working when the registration is destroyed. A registration cannot be cancelled once the meeting has started or the attendance has been validated. In a withdrawn meeting the guest can still cancel (and so delete their data), but the waiting list is not promoted.
-- Jobs and e-mails are enqueued after the transaction commits. When a job has to carry guest data (the registration no longer exists), the data is encrypted with `Decidim::AttributeEncryptor`, so it is not in clear in the logs or in the queue. Name, email and phone are also filtered from the request logs.
+- Jobs and e-mails are enqueued after the transaction commits. When a job has to carry guest data (the registration no longer exists), the data is encrypted with `Decidim::AttributeEncryptor`, so it is not in clear in the logs or in the queue. Name and email are also filtered from the request logs.
 - Guests never appear in the public list of attendees and do not count in the "Participants" statistic of the space.
 
 ## Admin
@@ -34,7 +34,7 @@ The option cannot be enabled when the `join` or `join_waitlist` actions require 
 
 Copying a meeting copies these settings too.
 
-The list of registrations shows the phone and the type (with or without account), and the export includes the guest data, phone, type and the registration form responses of guests.
+The list of registrations shows the type (with or without account), and the export includes the guest data, type and the registration form responses of guests.
 
 ## Installation
 
@@ -61,7 +61,7 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
 - `decidim/meetings/admin/registrations/_form`: the two new fields and the warning when they have no effect.
-- `decidim/meetings/admin/registrations_attendees/index`: phone and type columns, and preloading of users and guest data.
+- `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
 
 Deface does not apply to cell templates, so the module owns copies of `decidim/meetings/join_meeting_button/show.erb` and `waitlist_button.erb` (`app/cells/`). They are the core templates plus one branch that takes visitors to the guest form (marked with `Added by decidim-meetings_guest_registrations`).
 
@@ -88,7 +88,6 @@ The public guest pages are served by `Decidim::Meetings::GuestRegistrationsContr
 
 - The email is not confirmed: the place is booked when the form is sent. The form has an invisible captcha and one registration per email and meeting.
 - Guests cannot turn their registration into an account.
-- No SMS: the phone is only for the organizers.
 
 ## Testing
 
