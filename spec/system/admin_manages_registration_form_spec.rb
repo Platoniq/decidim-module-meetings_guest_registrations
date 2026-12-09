@@ -160,11 +160,13 @@ describe "Admin manages the registration form" do
         expect(meeting.registrations.reload).to eq([registration])
       end
 
-      it "is in the admin log" do
+      it "is in the admin log, next to the other actions on the meeting" do
+        Decidim.traceability.update!(meeting, user, { address: "New address" })
         Decidim::MeetingsGuestRegistrations::Admin::DeleteRegistrationData.call(meeting, user)
 
         visit decidim_admin.logs_path
         expect(page).to have_content("deleted the registration data of the")
+        expect(page).to have_content("updated the")
       end
     end
   end
