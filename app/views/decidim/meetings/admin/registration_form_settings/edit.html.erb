@@ -14,6 +14,9 @@
             <div class="row column">
               <%= form.datetime_field :registrations_end_at, help_text: t("decidim.meetings_guest_registrations.admin.registration_form_settings.edit.registrations_end_at_help") %>
             </div>
+            <div class="row column">
+              <%= form.translated :editor, :registration_form_announcement, toolbar: :content, lines: 10, help_text: t("decidim.meetings_guest_registrations.admin.registration_form_settings.edit.registration_form_announcement_help"), aria: { label: :registration_form_announcement } %>
+            </div>
           </div>
         </div>
       </div>

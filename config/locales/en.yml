@@ -9,6 +9,7 @@ en:
           the processing of my data.
       meeting:
         guest_registrations_enabled: Allow unregistered users to register to the meeting
+        registration_form_announcement: Announcement
         registrations_end_at: Registrations accepted until
         registrations_start_at: Registrations accepted from
     errors:
@@ -66,6 +67,8 @@ en:
                 list of attendees. Nothing is deleted automatically. This action cannot
                 be undone.
               title: Delete registration data
+            registration_form_announcement_help: Optional. Text shown above the registration
+              form, to registered and unregistered users.
             registrations_end_at_help: Optional. After this date nobody can register,
               with or without an account.
             registrations_start_at_help: Optional. Before this date nobody can register,

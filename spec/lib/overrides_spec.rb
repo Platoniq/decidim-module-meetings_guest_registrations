@@ -44,7 +44,8 @@ checksums = [
   {
     package: "decidim-forms",
     files: {
-      "/app/views/decidim/forms/admin/questionnaires/edit.html.erb" => "b9b8c20db2fb116a36363b21b98736cf"
+      "/app/views/decidim/forms/admin/questionnaires/edit.html.erb" => "b9b8c20db2fb116a36363b21b98736cf",
+      "/app/views/decidim/forms/questionnaires/show.html.erb" => "6dd774a19754dc24f1071ec10019b451"
     }
   },
   {

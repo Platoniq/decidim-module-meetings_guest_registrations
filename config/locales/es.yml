@@ -10,6 +10,7 @@ es:
       meeting:
         guest_registrations_enabled: Permitir a las usuarias no registradas inscribirse
           en el encuentro
+        registration_form_announcement: Aviso
         registrations_end_at: Inscripciones aceptadas hasta
         registrations_start_at: Inscripciones aceptadas desde
     errors:
@@ -67,6 +68,9 @@ es:
                 y, si lo eligieron, siguen en la lista pública de asistentes. No se
                 borra nada automáticamente. Esta acción no se puede deshacer.
               title: Borrar datos de inscripciones
+            registration_form_announcement_help: Opcional. Texto que se muestra encima
+              del formulario de inscripción, a las usuarias registradas y a las no
+              registradas.
             registrations_end_at_help: Opcional. Después de esta fecha nadie puede
               inscribirse, esté registrada o no.
             registrations_start_at_help: Opcional. Antes de esta fecha nadie puede

@@ -10,6 +10,7 @@ module Decidim
 
         attribute :registrations_start_at, Decidim::Attributes::TimeWithZone
         attribute :registrations_end_at, Decidim::Attributes::TimeWithZone
+        translatable_attribute :registration_form_announcement, String
 
         validate :registrations_end_after_start
 

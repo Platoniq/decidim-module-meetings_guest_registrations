@@ -10,6 +10,7 @@ ca:
       meeting:
         guest_registrations_enabled: Permet a usuàries no registrades inscriure's
           a la trobada
+        registration_form_announcement: Avís
         registrations_end_at: Inscripcions acceptades fins a
         registrations_start_at: Inscripcions acceptades des de
     errors:
@@ -67,6 +68,8 @@ ca:
                 si ho van triar, continuen a la llista pública d'assistents. No s'esborra
                 res automàticament. Aquesta acció no es pot desfer.
               title: Esborrar dades d'inscripcions
+            registration_form_announcement_help: Opcional. Text que es mostra a sobre
+              del formulari d'inscripció, a les usuàries registrades i a les no registrades.
             registrations_end_at_help: Opcional. Després d'aquesta data ningú no s'hi
               pot inscriure, tant si està registrada com si no.
             registrations_start_at_help: Opcional. Abans d'aquesta data ningú no s'hi

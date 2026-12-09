@@ -135,6 +135,16 @@ describe "Admin manages the registration form" do
       expect(meeting.reload.registrations_start_at).to be_nil
     end
 
+    it "saves the announcement" do
+      visit_settings
+
+      fill_in_i18n_editor(:meeting_registration_form_announcement, "#meeting-registration_form_announcement-tabs", en: "Bring your own laptop")
+      click_on "Save"
+
+      expect(page).to have_admin_callout("Registration form settings successfully saved.")
+      expect(translated(meeting.reload.registration_form_announcement)).to include("Bring your own laptop")
+    end
+
     describe "registration data" do
       let!(:guest) { create(:guest_registration, meeting:) }
       let!(:registration) { create(:registration, meeting:) }

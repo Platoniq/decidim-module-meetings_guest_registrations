@@ -11,6 +11,8 @@ module Decidim
       GUARDED_ACTIONS = %w(join join_waitlist).freeze
 
       prepended do
+        translatable_fields(*translatable_fields_list, :registration_form_announcement)
+
         # Cancellation e-mails are sent before the meeting is trashed or
         # destroyed, because the registrations may be destroyed with it.
         before_destroy :notify_guests_of_cancellation, prepend: true

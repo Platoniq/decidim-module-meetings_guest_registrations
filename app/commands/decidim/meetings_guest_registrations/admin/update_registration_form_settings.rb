@@ -26,7 +26,8 @@ module Decidim
         def attributes
           {
             registrations_start_at: form.registrations_start_at,
-            registrations_end_at: form.registrations_end_at
+            registrations_end_at: form.registrations_end_at,
+            registration_form_announcement: form.registration_form_announcement
           }
         end
       end
