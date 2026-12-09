@@ -71,6 +71,9 @@ es:
         destroy:
           invalid: No se ha podido cancelar tu inscripción.
           success: Tu inscripción se ha cancelado.
+        disable_notifications:
+          success: Has desactivado las notificaciones de este encuentro. Tu inscripción
+            sigue activa.
         new:
           back: Volver al encuentro
           intro: Puedes inscribirte sin cuenta. Usaremos estos datos para gestionar
@@ -86,7 +89,17 @@ es:
           cancel: Esta inscripción ya no se puede cancelar.
           create: Las inscripciones sin cuenta no están disponibles en este encuentro.
           destroy: Esta inscripción ya no se puede cancelar.
+          disable_notifications: Este enlace no es válido para este encuentro.
           new: Las inscripciones sin cuenta no están disponibles en este encuentro.
+          notifications: Este enlace no es válido para este encuentro.
+        notifications:
+          body_html: 'Si las desactivas, dejarás de recibir correos sobre el encuentro
+            «%{title}»: cambios de fecha, hora o lugar, cancelación y recordatorios.
+            Tu inscripción seguirá activa y la plaza seguirá reservada. Si no puedes
+            asistir, cancela la inscripción desde el enlace del correo de confirmación.'
+          confirm: Desactivar las notificaciones
+          invalid_token: Este enlace no es válido o la inscripción se ha cancelado.
+          title: Desactivar las notificaciones de este encuentro
       mailer:
         already_registered:
           body_html: Alguien ha intentado inscribir esta dirección de correo en el
@@ -110,6 +123,8 @@ es:
           body_html: Ha cambiado la fecha, la hora o el lugar del encuentro <a href="%{url}">%{title}</a>.
             Estos son los nuevos datos.
           subject: 'Cambios en el encuentro: %{meeting_title}'
+        notifications_link_html: Si no quieres seguir recibiendo notificaciones de
+          este encuentro, puedes <a href="%{url}">desactivar las notificaciones</a>.
         online_meeting_html: 'Conéctate al encuentro: <a href="%{url}">%{url}</a>'
         promoted:
           body_html: Ha quedado una plaza libre y tu inscripción en el encuentro <a

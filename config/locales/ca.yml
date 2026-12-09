@@ -72,6 +72,9 @@ ca:
         destroy:
           invalid: No s'ha pogut cancel·lar la teva inscripció.
           success: La teva inscripció s'ha cancel·lat.
+        disable_notifications:
+          success: Has desactivat les notificacions d'aquesta trobada. La teva inscripció
+            continua activa.
         new:
           back: Tornar a la trobada
           intro: Et pots inscriure sense compte. Farem servir aquestes dades per gestionar
@@ -87,7 +90,18 @@ ca:
           cancel: Aquesta inscripció ja no es pot cancel·lar.
           create: Les inscripcions sense compte no estan disponibles en aquesta trobada.
           destroy: Aquesta inscripció ja no es pot cancel·lar.
+          disable_notifications: Aquest enllaç no és vàlid per a aquesta trobada.
           new: Les inscripcions sense compte no estan disponibles en aquesta trobada.
+          notifications: Aquest enllaç no és vàlid per a aquesta trobada.
+        notifications:
+          body_html: 'Si les desactives, deixaràs de rebre correus sobre la trobada
+            «%{title}»: canvis de data, hora o lloc, cancel·lació i recordatoris.
+            La teva inscripció continuarà activa i la plaça seguirà reservada. Si
+            no hi pots assistir, cancel·la la inscripció des de l''enllaç del correu
+            de confirmació.'
+          confirm: Desactivar les notificacions
+          invalid_token: Aquest enllaç no és vàlid o la inscripció s'ha cancel·lat.
+          title: Desactivar les notificacions d'aquesta trobada
       mailer:
         already_registered:
           body_html: Algú ha intentat inscriure aquesta adreça de correu a la trobada
@@ -111,6 +125,8 @@ ca:
           body_html: Ha canviat la data, l'hora o el lloc de la trobada <a href="%{url}">%{title}</a>.
             Aquestes són les noves dades.
           subject: 'Canvis a la trobada: %{meeting_title}'
+        notifications_link_html: Si no vols seguir rebent notificacions d'aquesta
+          trobada, pots <a href="%{url}">desactivar les notificacions</a>.
         online_meeting_html: 'Connecta''t a la trobada: <a href="%{url}">%{url}</a>'
         promoted:
           body_html: Ha quedat una plaça lliure i la teva inscripció a la trobada

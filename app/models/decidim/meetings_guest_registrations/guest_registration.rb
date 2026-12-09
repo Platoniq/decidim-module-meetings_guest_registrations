@@ -34,6 +34,12 @@ module Decidim
         email_digest
       end
 
+      # Link to turn off the e-mails about the meeting. A different purpose,
+      # so it cannot be used to cancel the registration.
+      generates_token_for :guest_notifications do
+        email_digest
+      end
+
       delegate :organization, to: :meeting
 
       # Whether a guest, or a user with that email, is registered to the
@@ -54,6 +60,10 @@ module Decidim
 
       def cancellation_token
         generate_token_for(:guest_cancellation)
+      end
+
+      def notifications_token
+        generate_token_for(:guest_notifications)
       end
 
       # Same rule as the core "cancel registration" button, which disappears

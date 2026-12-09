@@ -29,6 +29,15 @@ describe "Notifications to guests" do # rubocop:disable RSpec/DescribeClass
       expect(guest_mails.map(&:to).flatten).to eq(["ana@example.org"])
       expect(guest_mails.first.subject).to include("Reminder")
     end
+
+    it "does not send the reminder to guests who turned off the notifications" do
+      guest.update!(notifications_enabled: false)
+      checksum = described_class.generate_checksum(meeting)
+
+      perform_enqueued_jobs { described_class.perform_now(meeting.id, checksum) }
+
+      expect(guest_mails).to be_empty
+    end
   end
 
   describe Decidim::Meetings::Admin::UpdateMeeting do
@@ -47,6 +56,16 @@ describe "Notifications to guests" do # rubocop:disable RSpec/DescribeClass
       # The new date also schedules the reminder, which perform_enqueued_jobs runs right away.
       updates = guest_mails.select { |mail| mail.subject.include?("Meeting updated") }
       expect(updates.map(&:to).flatten).to contain_exactly("ana@example.org", "waiting@example.org")
+    end
+
+    it "does not e-mail the changes to guests who turned off the notifications" do
+      guest.update!(notifications_enabled: false)
+      form.start_time = meeting.start_time + 1.day
+      form.end_time = meeting.end_time + 1.day
+
+      perform_enqueued_jobs { described_class.call(form, meeting) }
+
+      expect(guest_mails.map(&:to).flatten).to eq(["waiting@example.org"])
     end
 
     it "does not e-mail guests while the meeting is unpublished" do
@@ -78,6 +97,14 @@ describe "Notifications to guests" do # rubocop:disable RSpec/DescribeClass
 
       expect(guest_mails.map(&:to).flatten).to contain_exactly("ana@example.org", "waiting@example.org")
       expect(guest_mails.first.subject).to include("Meeting cancelled")
+    end
+
+    it "does not e-mail the cancellation to guests who turned off the notifications" do
+      guest.update!(notifications_enabled: false)
+
+      perform_enqueued_jobs { described_class.call(meeting, author) }
+
+      expect(guest_mails.map(&:to).flatten).to eq(["waiting@example.org"])
     end
 
     it "does not e-mail guests when the meeting is over" do

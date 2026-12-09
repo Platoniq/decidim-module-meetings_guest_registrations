@@ -21,6 +21,8 @@ module Decidim
           resources :meetings, only: [] do
             resource :guest_registration, only: [:new, :create, :destroy] do
               get :cancel
+              get :notifications
+              post :disable_notifications
             end
           end
         end

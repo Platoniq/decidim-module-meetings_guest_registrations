@@ -20,7 +20,7 @@ module Decidim
         meeting = Decidim::Meetings::Meeting.find_by(id: meeting_id)
         return unless self.class.notifiable?(meeting)
 
-        self.class.guests_of(meeting).where(status: statuses).find_each do |registration|
+        self.class.notified_guests_of(meeting).where(status: statuses).find_each do |registration|
           GuestRegistrationMailer.public_send(kind, registration.guest_registration.id).deliver_later
         end
       end
@@ -37,7 +37,7 @@ module Decidim
       # the meeting, and the e-mails are enqueued after the commit.
       def self.notify_cancellation(meeting)
         meeting_id = meeting.id
-        recipients = guests_of(meeting).map { |registration| Recipient.encode(registration.guest_registration) }
+        recipients = notified_guests_of(meeting).map { |registration| Recipient.encode(registration.guest_registration) }
         return if recipients.empty?
 
         MeetingsGuestRegistrations.after_commit do
@@ -47,6 +47,11 @@ module Decidim
 
       def self.guests_of(meeting)
         meeting.registrations.guests.joins(:guest_registration).includes(:guest_registration)
+      end
+
+      # Guests who have not turned off the notifications about the meeting.
+      def self.notified_guests_of(meeting)
+        guests_of(meeting).where(decidim_meetings_guest_registrations: { notifications_enabled: true })
       end
 
       # The state of the meeting itself. Once it is not active, its guests have

@@ -72,6 +72,9 @@ en:
         destroy:
           invalid: Your registration could not be cancelled.
           success: Your registration has been cancelled.
+        disable_notifications:
+          success: You have turned off the notifications of this meeting. Your registration
+            is still active.
         new:
           back: Back to the meeting
           intro: You can register without an account. We will use these details to
@@ -87,7 +90,18 @@ en:
           cancel: This registration can no longer be cancelled.
           create: Registrations without an account are not available for this meeting.
           destroy: This registration can no longer be cancelled.
+          disable_notifications: This link is not valid for this meeting.
           new: Registrations without an account are not available for this meeting.
+          notifications: This link is not valid for this meeting.
+        notifications:
+          body_html: 'If you turn them off, you will stop receiving e-mails about
+            the meeting «%{title}»: changes of date, time or place, cancellation and
+            reminders. Your registration will stay active and your place will remain
+            booked. If you cannot attend, cancel your registration from the link in
+            the confirmation e-mail.'
+          confirm: Turn off the notifications
+          invalid_token: This link is not valid or the registration has been cancelled.
+          title: Turn off the notifications of this meeting
       mailer:
         already_registered:
           body_html: Someone has tried to register this email address to the meeting
@@ -111,6 +125,8 @@ en:
           body_html: The date, time or place of the meeting <a href="%{url}">%{title}</a>
             has changed. These are the new details.
           subject: 'Meeting updated: %{meeting_title}'
+        notifications_link_html: If you do not want to keep receiving notifications
+          about this meeting, you can <a href="%{url}">turn off the notifications</a>.
         online_meeting_html: 'Join the meeting online: <a href="%{url}">%{url}</a>'
         promoted:
           body_html: A place has become available and your registration for the meeting
