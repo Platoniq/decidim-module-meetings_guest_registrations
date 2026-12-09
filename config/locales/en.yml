@@ -32,6 +32,11 @@ en:
   decidim:
     meetings:
       admin:
+        registration_form_responses:
+          index:
+            title: Registration form
+          show:
+            title: Registration form
         registration_form_settings:
           edit:
             title: Registration form
@@ -52,7 +57,14 @@ en:
         registration_form_menu:
           main: Main
           questions: Questions
+          responses: Responses
           settings: Settings
+        registration_form_responses:
+          email: Email
+          index:
+            empty: Nobody has responded the registration form yet.
+          name: Name
+          show_response: Show the responses
         registration_form_settings:
           destroy_registration_data:
             success: The registration data has been deleted.

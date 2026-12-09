@@ -33,6 +33,11 @@ es:
   decidim:
     meetings:
       admin:
+        registration_form_responses:
+          index:
+            title: Formulario de inscripción
+          show:
+            title: Formulario de inscripción
         registration_form_settings:
           edit:
             title: Formulario de inscripción
@@ -53,7 +58,14 @@ es:
         registration_form_menu:
           main: Principal
           questions: Preguntas
+          responses: Respuestas
           settings: Configuración
+        registration_form_responses:
+          email: Correo electrónico
+          index:
+            empty: Todavía no hay ninguna respuesta al formulario de inscripción.
+          name: Nombre
+          show_response: Ver las respuestas
         registration_form_settings:
           destroy_registration_data:
             success: Se han borrado los datos de inscripciones.

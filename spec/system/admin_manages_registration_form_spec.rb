@@ -168,4 +168,63 @@ describe "Admin manages the registration form" do
       end
     end
   end
+
+  describe "responses tab" do
+    let(:question) { create(:questionnaire_question, questionnaire: meeting.questionnaire, question_type: :short_response, body: { en: "Why do you come?" }) }
+    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org") }
+    let!(:registration) { create(:registration, meeting:) }
+
+    before do
+      create(:response, questionnaire: meeting.questionnaire, question:, user: nil, session_token: guest.session_token, body: "To learn")
+      create(:response, questionnaire: meeting.questionnaire, question:, user: registration.user, session_token: "user-token", body: "To share")
+    end
+
+    def visit_responses
+      visit routes.meeting_registrations_form_responses_path(meeting_id: meeting.id)
+    end
+
+    it "lists the responses of registered and unregistered users" do
+      visit_responses
+
+      expect(page).to have_css(".main-tabs-menu li.is-active", text: "Responses")
+      expect(page).to have_css(".main-tabs-menu .component-counter", text: "2")
+
+      within "tr[data-session-token='#{guest.session_token}']" do
+        expect(page).to have_content("Ana Guest")
+        expect(page).to have_content("Unregistered")
+      end
+
+      within "tr[data-session-token='user-token']" do
+        expect(page).to have_content(registration.user.name)
+        expect(page).to have_content("Registered")
+      end
+    end
+
+    it "shows the responses of a guest with their name and email" do
+      visit_responses
+      click_on "Ana Guest"
+
+      expect(page).to have_content("ana@example.org")
+      expect(page).to have_content("Unregistered")
+      expect(page).to have_content("Why do you come?")
+      expect(page).to have_content("To learn")
+      expect(page).to have_no_content("To share")
+    end
+
+    it "is empty after deleting the registration data" do
+      Decidim::MeetingsGuestRegistrations::Admin::DeleteRegistrationData.call(meeting, user)
+      visit_responses
+
+      expect(page).to have_content("Nobody has responded the registration form yet.")
+      expect(page).to have_css(".main-tabs-menu .component-counter", text: "0")
+    end
+
+    it "does not show the responses of a cancelled registration" do
+      Decidim::MeetingsGuestRegistrations::CancelGuestRegistration.call(guest)
+      visit_responses
+
+      expect(page).to have_no_content("Ana Guest")
+      expect(page).to have_content(registration.user.name)
+    end
+  end
 end

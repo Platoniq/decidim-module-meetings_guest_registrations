@@ -33,6 +33,11 @@ ca:
   decidim:
     meetings:
       admin:
+        registration_form_responses:
+          index:
+            title: Formulari d'inscripció
+          show:
+            title: Formulari d'inscripció
         registration_form_settings:
           edit:
             title: Formulari d'inscripció
@@ -53,7 +58,14 @@ ca:
         registration_form_menu:
           main: Principal
           questions: Preguntes
+          responses: Respostes
           settings: Configuració
+        registration_form_responses:
+          email: Correu electrònic
+          index:
+            empty: Encara no hi ha cap resposta al formulari d'inscripció.
+          name: Nom
+          show_response: Veure les respostes
         registration_form_settings:
           destroy_registration_data:
             success: S'han esborrat les dades d'inscripcions.

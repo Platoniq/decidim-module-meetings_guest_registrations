@@ -40,6 +40,7 @@ The registration form of a meeting has the tabs of the surveys. The "Registratio
 
 - **Main**: title, description and terms of service of the form (as in Decidim).
 - **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
+- **Responses**: the people who responded the registration form, registered or not, with the "User status" column (Registered / Unregistered), as the responses tab of the surveys. The detail shows the name and email (from the account, or from the guest data) and the responses. The tab shows how many people responded. Cancelled registrations do not appear, because their responses are deleted with them.
 - **Settings**: the registration period ("Registrations accepted from" and "Registrations accepted until", both optional). Outside the period nobody can register, with or without an account: the button is not shown and the forms do not accept registrations. Invitations sent by the admins are not affected.
 
   The settings tab also has an **Announcement**, shown above the registration form (of guests, and of users when the meeting has a registration form), as the announcement of the surveys.

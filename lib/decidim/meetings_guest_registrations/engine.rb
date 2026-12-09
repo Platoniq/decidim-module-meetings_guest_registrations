@@ -32,6 +32,7 @@ module Decidim
       #
       # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.main")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.questions")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.responses")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.admin.registration_form_menu.settings")
       initializer "decidim_meetings_guest_registrations.admin_menu" do
         Decidim.menu :admin_meeting_registration_form_menu do |menu|
@@ -49,6 +50,16 @@ module Decidim
                         icon_name: "question-answer-line",
                         active: :exclusive
 
+          questionnaire = meeting.questionnaire
+          responses_count = questionnaire ? Decidim::Forms::QuestionnaireParticipants.new(questionnaire).count_participants : 0
+          responses_caption = I18n.t("responses", scope: "decidim.meetings_guest_registrations.admin.registration_form_menu")
+          responses_caption += content_tag(:span, responses_count, class: "component-counter")
+
+          menu.add_item :registration_form_responses,
+                        responses_caption.html_safe,
+                        routes.meeting_registrations_form_responses_path(meeting_id: meeting.id),
+                        icon_name: "draft-line"
+
           menu.add_item :registration_form_settings,
                         I18n.t("settings", scope: "decidim.meetings_guest_registrations.admin.registration_form_menu"),
                         routes.edit_meeting_registrations_form_settings_path(meeting_id: meeting.id),
@@ -62,6 +73,7 @@ module Decidim
           resources :meetings, only: [] do
             resource :registrations, only: [] do
               resource :form, only: [], controller: "registration_form" do
+                resources :responses, only: [:index, :show], controller: "registration_form_responses"
                 resource :settings, only: [:edit, :update], controller: "registration_form_settings" do
                   delete :registration_data, action: :destroy_registration_data
                 end
