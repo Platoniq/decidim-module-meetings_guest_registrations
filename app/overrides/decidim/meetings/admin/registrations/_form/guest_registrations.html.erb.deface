@@ -1,4 +1,4 @@
-<!-- insert_bottom ".card-section" -->
+<!-- insert_after ".card-section > div:has(> erb[loud]:contains(':registrations_enabled'))" -->
 <div class="row column">
   <%= form.check_box :guest_registrations_enabled, help_text: t("decidim.meetings_guest_registrations.admin.registrations.form.guest_registrations_enabled_help") %>
 </div>

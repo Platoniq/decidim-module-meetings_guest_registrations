@@ -25,6 +25,13 @@ describe "Admin manages guest registrations" do
     expect(meeting.reload.guest_registrations_enabled).to be(true)
   end
 
+  it "shows the option right after opening the registrations" do
+    visit edit_registrations_path
+
+    names = page.all(".card-section input[type='checkbox']").map { |input| input[:name] }.first(3)
+    expect(names).to eq(%w(meeting[registrations_enabled] meeting[guest_registrations_enabled] meeting[registration_form_enabled]))
+  end
+
   it "does not add a data protection field: the registration terms are used" do
     visit edit_registrations_path
 

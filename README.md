@@ -73,7 +73,7 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
-- `decidim/meetings/admin/registrations/_form`: the new option and the warning when it has no effect.
+- `decidim/meetings/admin/registrations/_form`: the new option, right after "Registrations enabled", and the warning when it has no effect.
 - `decidim/forms/questionnaires/show`: the announcement of the registration form, only for meetings.
 - `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
 - `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
