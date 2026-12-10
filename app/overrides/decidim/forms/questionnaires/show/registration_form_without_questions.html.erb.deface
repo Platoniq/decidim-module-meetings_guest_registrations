@@ -1,0 +1,6 @@
+<!-- replace "erb[loud]:contains('decidim.forms.questionnaires.show.empty')" -->
+<% if questionnaire_for.is_a?(Decidim::Meetings::Meeting) %>
+  <%= render "decidim/meetings_guest_registrations/registrations/without_questions" %>
+<% else %>
+  <%= cell("decidim/announcement", t("decidim.forms.questionnaires.show.empty")) %>
+<% end %>
