@@ -14,7 +14,7 @@
     <%= cell("decidim/announcement", t("decidim.meetings_guest_registrations.guest_registrations.new.waitlist_notice"), callout_class: "warning") %>
   <% end %>
 
-  <%= decidim_form_for(@form, url: meeting_guest_registration_path(meeting_id: meeting.id), method: :post, html: { class: "form guest-registration-form response-questionnaire", multipart: questionnaire_required? }) do |form| %>
+  <%= decidim_form_for(@form, url: meeting_guest_registration_path(meeting_id: meeting.id), method: :post, html: { class: "form guest-registration-form response-questionnaire", multipart: questionnaire_required? }, data: { "safe-path" => meeting_guest_registration_path(meeting_id: meeting.id) }) do |form| %>
     <%= form_required_explanation %>
     <%= invisible_captcha %>
 

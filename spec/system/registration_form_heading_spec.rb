@@ -60,6 +60,10 @@ describe "Registration form heading" do
     it_behaves_like "a heading made from the meeting"
     it_behaves_like "the heading written by the admin"
 
+    it "tells the forms script which path is safe to leave to" do
+      expect(page).to have_css("form.guest-registration-form[data-safe-path='#{router.meeting_guest_registration_path(meeting_id: meeting.id)}']")
+    end
+
     it "does not repeat the title of the form above the questions" do
       expect(page).to have_css("h1", count: 1)
       expect(page).to have_content("Why do you come?")
