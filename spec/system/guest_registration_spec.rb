@@ -38,7 +38,7 @@ describe "Guest registration" do
     visit_meeting
     click_on "Register"
 
-    expect(page).to have_content("Register to the meeting")
+    expect(page).to have_content("Name and surname")
     expect(page).to have_css(".guest-registration-form__terms input[type=checkbox]", count: 1)
     expect(page).to have_css(".guest-registration-form__terms label + .editor-content", text: "The registration terms")
 

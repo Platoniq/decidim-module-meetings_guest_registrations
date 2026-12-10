@@ -7,6 +7,8 @@
 <% else %>
   <div class="grid-cols-1 2xl:mr-80">
     <div class="item__edit-form pb-24">
+      <%= cell("decidim/announcement", t(".default_heading")) %>
+
       <%= decidim_form_for(@form, url: update_url, method: :put, html: { id: "registration-form-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
         <%= render partial: "decidim/forms/admin/questionnaires/form", object: form %>
       <% end %>

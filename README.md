@@ -38,7 +38,7 @@ Copying a meeting copies these settings too.
 
 The registration form of a meeting has the tabs of the surveys. The "Registration form" button of the registrations page opens it, and the "Manage questions" button is replaced by the tabs:
 
-- **Main**: title, description and terms of service of the form (as in Decidim).
+- **Main**: title, description and terms of service of the form (as in Decidim). Unlike the surveys, the title is optional. When the title is empty, the form is titled "Registration for" followed by the title of the meeting. When the description is empty, it shows the date, time and location of the meeting, so it follows their changes. Both apply to the form with and without session.
 - **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
 - **Responses**: the people who responded the registration form, registered or not, with the "User status" column (Registered / Unregistered), as the responses tab of the surveys. The detail shows the name and email (from the account, or from the guest data) and the responses. The tab shows how many people responded. Cancelled registrations do not appear, because their responses are deleted with them.
 - **Settings**: the registration period ("Registrations accepted from" and "Registrations accepted until", both optional). Outside the period nobody can register, with or without an account: the button is not shown and the forms do not accept registrations. Invitations sent by the admins are not affected.
@@ -74,7 +74,7 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
 - `decidim/meetings/admin/registrations/_form`: the new option, right after "Registrations enabled", and the warning when it has no effect.
-- `decidim/forms/questionnaires/show`: the announcement of the registration form and, when the form has no questions, the "Show my attendance publicly" and terms checkboxes instead of the "No questions configured" message (Decidim does not let signed in users register to an enabled form without questions). Only for meetings.
+- `decidim/forms/questionnaires/show`: the title and description of the registration form (see above), its announcement and, when the form has no questions, the "Show my attendance publicly" and terms checkboxes instead of the "No questions configured" message (Decidim does not let signed in users register to an enabled form without questions). Only for meetings.
 - `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
 - `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
 

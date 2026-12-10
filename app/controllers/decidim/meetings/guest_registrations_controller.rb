@@ -15,6 +15,7 @@ module Decidim
 
       helper Decidim::Forms::ApplicationHelper
       helper Decidim::Meetings::MeetingsHelper
+      helper Decidim::MeetingsGuestRegistrations::RegistrationFormHelper
 
       helper_method :meeting, :guest_registration, :questionnaire, :questionnaire_required?
 

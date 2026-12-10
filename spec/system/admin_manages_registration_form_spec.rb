@@ -56,6 +56,28 @@ describe "Admin manages the registration form" do
     end
   end
 
+  describe "title and description" do
+    before do
+      meeting.questionnaire.update!(title: { en: "Custom title" }, description: { en: "Custom description" }, tos: { en: "Form terms" })
+    end
+
+    it "explains the title and the description used when they are empty" do
+      visit routes.edit_meeting_registrations_form_path(meeting_id: meeting.id)
+
+      expect(page).to have_content("If you leave the title empty, the form is titled \"Registration for\" followed by the title of the meeting.")
+    end
+
+    it "lets the admin leave the title empty" do
+      visit routes.edit_meeting_registrations_form_path(meeting_id: meeting.id)
+
+      fill_in_i18n(:questionnaire_title, "#questionnaire-title-tabs", en: "")
+      click_on "Save"
+
+      expect(page).to have_admin_callout("Form successfully saved.")
+      expect(translated(meeting.questionnaire.reload.title)).to be_blank
+    end
+  end
+
   describe "fixed fields of unregistered users" do
     def visit_questions
       visit routes.edit_questions_meeting_registrations_form_path(meeting_id: meeting.id)

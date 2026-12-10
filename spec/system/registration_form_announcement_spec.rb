@@ -45,7 +45,7 @@ describe "Registration form announcement" do
     it "shows nothing" do
       visit router.new_meeting_guest_registration_path(meeting_id: meeting.id)
 
-      expect(page).to have_content("Register to the meeting")
+      expect(page).to have_content("Name and surname")
       expect(page).to have_no_css("#registration-form-announcement")
     end
   end

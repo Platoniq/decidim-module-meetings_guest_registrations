@@ -1,4 +1,4 @@
-<% add_decidim_page_title(t("decidim.meetings_guest_registrations.guest_registrations.new.title")) %>
+<% add_decidim_page_title(registration_form_title(meeting)) %>
 
 <% if questionnaire_required? %>
   <%= append_stylesheet_pack_tag "decidim_forms" %>
@@ -6,14 +6,7 @@
 <% end %>
 
 <%= render layout: "layouts/decidim/shared/layout_center" do %>
-  <div class="text-center py-10">
-    <h1 class="title-decorator inline-block text-left">
-      <%= t("decidim.meetings_guest_registrations.guest_registrations.new.title") %>
-    </h1>
-    <p class="mt-4 text-left">
-      <%= link_to present(meeting).title(html_escape: true), Decidim::ResourceLocatorPresenter.new(meeting).path %>
-    </p>
-  </div>
+  <%= render "decidim/meetings_guest_registrations/shared/registration_form_heading", meeting: %>
 
   <%= render "decidim/meetings_guest_registrations/shared/registration_form_announcement", meeting: %>
 
@@ -34,15 +27,6 @@
 
     <% if questionnaire_required? %>
       <div class="form__wrapper">
-        <% if questionnaire.title.present? && translated_attribute(questionnaire.title).present? %>
-          <h2 class="h4"><%= translated_attribute questionnaire.title %></h2>
-        <% end %>
-        <% if translated_attribute(questionnaire.description).present? %>
-          <div class="editor-content">
-            <%= decidim_sanitize_editor_admin translated_attribute(questionnaire.description) %>
-          </div>
-        <% end %>
-
         <% @form.responses.each_with_index do |response, response_idx| %>
           <div class="response question" data-max-choices="<%= response.question.max_choices %>" data-conditioned="<%= response.question.display_conditions.any? %>" data-question-id="<%= response.question.id %>">
             <% response.question.display_conditions.each do |display_condition| %>

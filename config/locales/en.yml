@@ -44,6 +44,10 @@ en:
       admin:
         registration_form:
           edit:
+            default_heading: If you leave the title empty, the form is titled "Registration
+              for" followed by the title of the meeting. If you leave the description
+              empty, it shows the date, time and location of the meeting, and it is
+              updated when they change.
             title: Registration form
           edit_questions:
             title: Registration form
@@ -133,7 +137,6 @@ en:
             manage your registration and to contact you about this meeting.
           submit: Register
           submit_waitlist: Join the waiting list
-          title: Register to the meeting
           tos_agreement: I have read and understood the privacy policy and I accept
             the processing of my data.
           waitlist_notice: There are no places left. If you register you will join
@@ -201,6 +204,16 @@ en:
           subject: 'Waiting list: %{meeting_title}'
         when: 'When:'
         where: 'Where:'
+      registration_form:
+        dates:
+          label: 'Date and time:'
+          same_day: "%{date}, from %{start_time} to %{end_time}"
+          several_days: from %{start} to %{end}
+        default_title: Registration for "%{title}"
+        location:
+          hybrid: "%{place} and online"
+          label: 'Location:'
+          online: Online
       registration_type:
         guest: Unregistered
         user: Registered

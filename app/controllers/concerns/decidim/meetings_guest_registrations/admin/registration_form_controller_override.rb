@@ -4,8 +4,8 @@ module Decidim
   module MeetingsGuestRegistrations
     module Admin
       # Shows the registration form pages with the tabs of the surveys (main
-      # information, questions, responses and settings) and keeps the admin in
-      # the tab after saving.
+      # information, questions, responses and settings), keeps the admin in
+      # the tab after saving and makes the title of the form optional.
       module RegistrationFormControllerOverride
         protected
 
@@ -20,6 +20,13 @@ module Decidim
         end
 
         private
+
+        # The title of the registration form is optional (see RegistrationFormForm).
+        def form(klass)
+          return super(Decidim::MeetingsGuestRegistrations::Admin::RegistrationFormForm) if klass == Decidim::Forms::Admin::QuestionnaireForm
+
+          super
+        end
 
         def edit_template
           "decidim/meetings_guest_registrations/admin/registration_form/edit"

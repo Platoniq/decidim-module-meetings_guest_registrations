@@ -45,6 +45,10 @@ es:
       admin:
         registration_form:
           edit:
+            default_heading: Si dejas el título vacío, el formulario se titula "Inscripción
+              a" seguido del título del encuentro. Si dejas la descripción vacía,
+              muestra la fecha, la hora y la ubicación del encuentro, y se actualiza
+              cuando cambian.
             title: Formulario de inscripción
           edit_questions:
             title: Formulario de inscripción
@@ -136,7 +140,6 @@ es:
             gestionar tu inscripción y para contactar contigo sobre este encuentro.
           submit: Inscribirme
           submit_waitlist: Apuntarme a la lista de espera
-          title: Inscripción al encuentro
           tos_agreement: He leído y entendido la política de privacidad y acepto el
             tratamiento de mis datos.
           waitlist_notice: No quedan plazas. Si te inscribes, entrarás en la lista
@@ -202,6 +205,16 @@ es:
           subject: 'Lista de espera: %{meeting_title}'
         when: 'Cuándo:'
         where: 'Dónde:'
+      registration_form:
+        dates:
+          label: 'Fecha y hora:'
+          same_day: "%{date}, de %{start_time} a %{end_time}"
+          several_days: del %{start} al %{end}
+        default_title: Inscripción a «%{title}»
+        location:
+          hybrid: "%{place} y en línea"
+          label: 'Ubicación:'
+          online: En línea
       registration_type:
         guest: No registrada
         user: Registrada

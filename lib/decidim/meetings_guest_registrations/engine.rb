@@ -123,6 +123,7 @@ module Decidim
         Decidim::Meetings::RegistrationSerializer.prepend(Decidim::MeetingsGuestRegistrations::RegistrationSerializerOverride)
         Decidim::Meetings::MeetingPermissions.prepend(Decidim::MeetingsGuestRegistrations::MeetingPermissionsOverride)
         Decidim::Meetings::RegistrationsController.prepend(Decidim::MeetingsGuestRegistrations::RegistrationsControllerOverride)
+        Decidim::Meetings::RegistrationsController.helper(Decidim::MeetingsGuestRegistrations::RegistrationFormHelper)
         Decidim::Meetings::MeetingsController.prepend(Decidim::MeetingsGuestRegistrations::MeetingsControllerOverride)
         Decidim::Meetings::JoinMeetingButtonCell.prepend(Decidim::MeetingsGuestRegistrations::JoinMeetingButtonCellOverride)
 

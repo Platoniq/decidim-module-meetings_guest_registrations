@@ -45,6 +45,9 @@ ca:
       admin:
         registration_form:
           edit:
+            default_heading: Si deixes el títol buit, el formulari es titula "Inscripció
+              a" seguit del títol de la trobada. Si deixes la descripció buida, mostra
+              la data, l'hora i la ubicació de la trobada, i s'actualitza quan canvien.
             title: Formulari d'inscripció
           edit_questions:
             title: Formulari d'inscripció
@@ -136,7 +139,6 @@ ca:
             trobada.
           submit: Inscriure'm
           submit_waitlist: Apuntar-me a la llista d'espera
-          title: Inscripció a la trobada
           tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
             de les meves dades.
           waitlist_notice: No queden places. Si t'inscrius, entraràs a la llista d'espera
@@ -202,6 +204,16 @@ ca:
           subject: 'Llista d''espera: %{meeting_title}'
         when: 'Quan:'
         where: 'On:'
+      registration_form:
+        dates:
+          label: 'Data i hora:'
+          same_day: "%{date}, de %{start_time} a %{end_time}"
+          several_days: del %{start} al %{end}
+        default_title: Inscripció a «%{title}»
+        location:
+          hybrid: "%{place} i en línia"
+          label: 'Ubicació:'
+          online: En línia
       registration_type:
         guest: No registrada
         user: Registrada
