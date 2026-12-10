@@ -5,13 +5,14 @@ ca:
       guest_registration:
         email: Correu electrònic
         name: Nom i cognoms
-        phone: Telèfon
-        privacy_agreement: He llegit i accepto la informació sobre protecció de dades
-        tos_agreement: Accepto les condicions d'inscripció
+        tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
+          de les meves dades.
       meeting:
-        guest_registrations_enabled: Permetre inscripcions sense compte
-        guest_registrations_privacy_text: Informació sobre protecció de dades per
-          a les inscripcions sense compte
+        guest_registrations_enabled: Permet a usuàries no registrades inscriure's
+          a la trobada
+        registration_form_announcement: Avís
+        registrations_end_at: Inscripcions acceptades fins a
+        registrations_start_at: Inscripcions acceptades des de
     errors:
       models:
         meeting:
@@ -19,6 +20,8 @@ ca:
             guest_registrations_enabled:
               verification_required: no es pot activar perquè inscriure's en aquesta
                 trobada requereix una verificació
+            registrations_end_at:
+              before_start: ha de ser posterior a l'inici de les inscripcions
   activerecord:
     errors:
       models:
@@ -28,22 +31,84 @@ ca:
               user_or_guest_required: Una inscripció ha de pertànyer a una usuària
                 o a una persona convidada, però no a totes dues
   decidim:
+    meetings:
+      admin:
+        registration_form_responses:
+          index:
+            title: Formulari d'inscripció
+          show:
+            title: Formulari d'inscripció
+        registration_form_settings:
+          edit:
+            title: Formulari d'inscripció
     meetings_guest_registrations:
       admin:
+        registration_form:
+          edit:
+            default_heading: Si deixes el títol buit, el formulari es titula "Inscripció
+              a" seguit del títol de la trobada. Si deixes la descripció buida, mostra
+              la data, l'hora i la ubicació de la trobada, i s'actualitza quan canvien.
+            title: Formulari d'inscripció
+          edit_questions:
+            title: Formulari d'inscripció
+          fixed_questions:
+            help: 'Les usuàries no registrades sempre responen aquests dos camps abans
+              de les preguntes del formulari. No es poden editar ni esborrar, i no
+              es demanen a les persones que han iniciat sessió: Decidim agafa el nom
+              i el correu electrònic del seu compte.'
+            label: Fix i obligatori
+          title: Formulari d'inscripció
+        registration_form_menu:
+          main: Principal
+          questions: Preguntes
+          responses: Respostes
+          settings: Configuració
+        registration_form_responses:
+          email: Correu electrònic
+          index:
+            empty: Encara no hi ha cap resposta al formulari d'inscripció.
+          name: Nom
+          show_response: Veure les respostes
+        registration_form_settings:
+          destroy_registration_data:
+            success: S'han esborrat les dades d'inscripcions.
+          edit:
+            registration_data:
+              button: Esborrar dades d'inscripcions
+              confirm: Segur que vols esborrar les dades d'inscripcions d'aquesta
+                trobada? Aquesta acció no es pot desfer.
+              help: Esborra les inscripcions de les usuàries no registrades (nom i
+                correu electrònic) i les respostes al formulari d'inscripció de totes
+                les inscripcions. Les usuàries registrades continuen inscrites i,
+                si ho van triar, continuen a la llista pública d'assistents. No s'esborra
+                res automàticament. Aquesta acció no es pot desfer.
+              title: Esborrar dades d'inscripcions
+            registration_form_announcement_help: Opcional. Text que es mostra a sobre
+              del formulari d'inscripció, a les usuàries registrades i a les no registrades.
+            registrations_end_at_help: Opcional. Després d'aquesta data ningú no s'hi
+              pot inscriure, tant si està registrada com si no.
+            registrations_start_at_help: Opcional. Abans d'aquesta data ningú no s'hi
+              pot inscriure, tant si està registrada com si no.
+            save: Desar
+          update:
+            invalid: Hi ha hagut un problema en desar la configuració del formulari
+              d'inscripció.
+            success: La configuració del formulari d'inscripció s'ha desat correctament.
         registrations:
           form:
-            guest_registrations_enabled_help: Les persones sense compte es podran
-              inscriure amb el seu nom, correu electrònic i telèfon. No es pot activar
-              si inscriure's a la trobada requereix una verificació.
-            guest_registrations_inactive: 'Les inscripcions sense compte estan activades,
-              però no funcionen: ara inscriure''s a aquesta trobada requereix una
-              verificació. Treu la verificació o desactiva l''opció.'
-            guest_registrations_privacy_text_help: Obligatori si es permeten les inscripcions
-              sense compte. Es mostra al formulari d'inscripció de les persones sense
-              compte.
+            guest_registrations_enabled_help: 'Si està activat, no serà necessari
+              iniciar sessió per inscriure''s: les usuàries no registrades s''inscriuran
+              amb el seu nom i correu electrònic. No es pot activar si inscriure''s
+              a la trobada requereix una verificació.'
+            guest_registrations_inactive: 'Les inscripcions d''usuàries no registrades
+              estan activades, però no funcionen: ara inscriure''s a aquesta trobada
+              requereix una verificació. Treu la verificació o desactiva l''opció.'
         registrations_attendees:
-          phone: Telèfon
           registration_type: Tipus
+      admin_log:
+        meeting:
+          delete_registration_data: "%{user_name} ha esborrat les dades d'inscripcions
+            de la trobada %{resource_name} de l'espai %{space_name}"
       guest_registrations:
         cancel:
           confirm: Cancel·lar la meva inscripció
@@ -64,25 +129,36 @@ ca:
         destroy:
           invalid: No s'ha pogut cancel·lar la teva inscripció.
           success: La teva inscripció s'ha cancel·lat.
+        disable_notifications:
+          success: Has desactivat les notificacions d'aquesta trobada. La teva inscripció
+            continua activa.
         new:
           back: Tornar a la trobada
-          intro: Et pots inscriure sense compte. Farem servir aquestes dades per gestionar
-            la teva inscripció i per contactar amb tu sobre aquesta trobada.
-          phone_help: Les organitzadores només el faran servir per contactar amb tu
-            sobre aquesta trobada.
-          privacy_agreement: He llegit i accepto la informació sobre protecció de
-            dades
+          intro: Et pots inscriure sense iniciar sessió. Farem servir aquestes dades
+            per gestionar la teva inscripció i per contactar amb tu sobre aquesta
+            trobada.
           submit: Inscriure'm
           submit_waitlist: Apuntar-me a la llista d'espera
-          title: Inscripció a la trobada
-          tos_agreement: Accepto les condicions d'inscripció
+          tos_agreement: He llegit i entès la política de privadesa i accepto el tractament
+            de les meves dades.
           waitlist_notice: No queden places. Si t'inscrius, entraràs a la llista d'espera
             i t'avisarem per correu electrònic si queda una plaça lliure.
         not_allowed:
           cancel: Aquesta inscripció ja no es pot cancel·lar.
-          create: Les inscripcions sense compte no estan disponibles en aquesta trobada.
+          create: Les usuàries no registrades no es poden inscriure a aquesta trobada.
           destroy: Aquesta inscripció ja no es pot cancel·lar.
-          new: Les inscripcions sense compte no estan disponibles en aquesta trobada.
+          disable_notifications: Aquest enllaç no és vàlid per a aquesta trobada.
+          new: Les usuàries no registrades no es poden inscriure a aquesta trobada.
+          notifications: Aquest enllaç no és vàlid per a aquesta trobada.
+        notifications:
+          body_html: 'Si les desactives, deixaràs de rebre correus sobre la trobada
+            «%{title}»: canvis de data, hora o lloc, cancel·lació i recordatoris.
+            La teva inscripció continuarà activa i la plaça seguirà reservada. Si
+            no hi pots assistir, cancel·la la inscripció des de l''enllaç del correu
+            de confirmació.'
+          confirm: Desactivar les notificacions
+          invalid_token: Aquest enllaç no és vàlid o la inscripció s'ha cancel·lat.
+          title: Desactivar les notificacions d'aquesta trobada
       mailer:
         already_registered:
           body_html: Algú ha intentat inscriure aquesta adreça de correu a la trobada
@@ -106,6 +182,8 @@ ca:
           body_html: Ha canviat la data, l'hora o el lloc de la trobada <a href="%{url}">%{title}</a>.
             Aquestes són les noves dades.
           subject: 'Canvis a la trobada: %{meeting_title}'
+        notifications_link_html: Si no vols seguir rebent notificacions d'aquesta
+          trobada, pots <a href="%{url}">desactivar les notificacions</a>.
         online_meeting_html: 'Connecta''t a la trobada: <a href="%{url}">%{url}</a>'
         promoted:
           body_html: Ha quedat una plaça lliure i la teva inscripció a la trobada
@@ -126,6 +204,16 @@ ca:
           subject: 'Llista d''espera: %{meeting_title}'
         when: 'Quan:'
         where: 'On:'
+      registration_form:
+        dates:
+          label: 'Data i hora:'
+          same_day: "%{date}, de %{start_time} a %{end_time}"
+          several_days: del %{start} al %{end}
+        default_title: Inscripció a «%{title}»
+        location:
+          hybrid: "%{place} i en línia"
+          label: 'Ubicació:'
+          online: En línia
       registration_type:
-        guest: Sense compte
-        user: Amb compte
+        guest: No registrada
+        user: Registrada

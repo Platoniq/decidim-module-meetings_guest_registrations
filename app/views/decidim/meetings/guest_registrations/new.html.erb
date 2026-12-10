@@ -1,4 +1,4 @@
-<% add_decidim_page_title(t("decidim.meetings_guest_registrations.guest_registrations.new.title")) %>
+<% add_decidim_page_title(registration_form_title(meeting)) %>
 
 <% if questionnaire_required? %>
   <%= append_stylesheet_pack_tag "decidim_forms" %>
@@ -6,20 +6,15 @@
 <% end %>
 
 <%= render layout: "layouts/decidim/shared/layout_center" do %>
-  <div class="text-center py-10">
-    <h1 class="title-decorator inline-block text-left">
-      <%= t("decidim.meetings_guest_registrations.guest_registrations.new.title") %>
-    </h1>
-    <p class="mt-4 text-left">
-      <%= link_to present(meeting).title(html_escape: true), Decidim::ResourceLocatorPresenter.new(meeting).path %>
-    </p>
-  </div>
+  <%= render "decidim/meetings_guest_registrations/shared/registration_form_heading", meeting: %>
+
+  <%= render "decidim/meetings_guest_registrations/shared/registration_form_announcement", meeting: %>
 
   <% unless meeting.has_available_slots? %>
     <%= cell("decidim/announcement", t("decidim.meetings_guest_registrations.guest_registrations.new.waitlist_notice"), callout_class: "warning") %>
   <% end %>
 
-  <%= decidim_form_for(@form, url: meeting_guest_registration_path(meeting_id: meeting.id), method: :post, html: { class: "form guest-registration-form response-questionnaire", multipart: questionnaire_required? }) do |form| %>
+  <%= decidim_form_for(@form, url: meeting_guest_registration_path(meeting_id: meeting.id), method: :post, html: { class: "form guest-registration-form response-questionnaire", multipart: questionnaire_required? }, data: { "safe-path" => meeting_guest_registration_path(meeting_id: meeting.id) }) do |form| %>
     <%= form_required_explanation %>
     <%= invisible_captcha %>
 
@@ -28,20 +23,10 @@
 
       <%= form.text_field :name, autocomplete: "name", required: true %>
       <%= form.email_field :email, autocomplete: "email", required: true %>
-      <%= form.text_field :phone, type: "tel", autocomplete: "tel", required: true, help_text: t("decidim.meetings_guest_registrations.guest_registrations.new.phone_help") %>
     </div>
 
     <% if questionnaire_required? %>
       <div class="form__wrapper">
-        <% if questionnaire.title.present? && translated_attribute(questionnaire.title).present? %>
-          <h2 class="h4"><%= translated_attribute questionnaire.title %></h2>
-        <% end %>
-        <% if translated_attribute(questionnaire.description).present? %>
-          <div class="editor-content">
-            <%= decidim_sanitize_editor_admin translated_attribute(questionnaire.description) %>
-          </div>
-        <% end %>
-
         <% @form.responses.each_with_index do |response, response_idx| %>
           <div class="response question" data-max-choices="<%= response.question.max_choices %>" data-conditioned="<%= response.question.display_conditions.any? %>" data-question-id="<%= response.question.id %>">
             <% response.question.display_conditions.each do |display_condition| %>
@@ -57,18 +42,12 @@
     <% end %>
 
     <div class="form__wrapper">
-      <div class="guest-registration-form__privacy">
-        <div class="editor-content">
-          <%= decidim_sanitize_editor_admin translated_attribute(meeting.guest_registrations_privacy_text) %>
-        </div>
-        <%= form.check_box :privacy_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.privacy_agreement"), required: true %>
-      </div>
-
-      <div class="guest-registration-form__terms">
+      <%# As in the surveys: the checkbox first and the terms below. %>
+      <div class="guest-registration-form__terms response-questionnaire__tos">
+        <%= form.check_box :tos_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.tos_agreement"), required: true %>
         <div class="editor-content">
           <%= decidim_sanitize_editor translated_attribute(meeting.registration_terms) %>
         </div>
-        <%= form.check_box :tos_agreement, label: t("decidim.meetings_guest_registrations.guest_registrations.new.tos_agreement"), required: true %>
       </div>
     </div>
 

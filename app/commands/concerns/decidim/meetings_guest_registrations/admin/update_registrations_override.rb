@@ -8,10 +8,7 @@ module Decidim
         protected
 
         def attributes
-          extra = { guest_registrations_enabled: form.guest_registrations_active? }
-          extra[:guest_registrations_privacy_text] = form.guest_registrations_privacy_text if form.guest_registrations_active?
-
-          super.merge(extra)
+          super.merge(guest_registrations_enabled: form.guest_registrations_active?)
         end
       end
     end

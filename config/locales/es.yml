@@ -5,13 +5,14 @@ es:
       guest_registration:
         email: Correo electrónico
         name: Nombre y apellidos
-        phone: Teléfono
-        privacy_agreement: He leído y acepto la información sobre protección de datos
-        tos_agreement: Acepto las condiciones de inscripción
+        tos_agreement: He leído y entendido la política de privacidad y acepto el
+          tratamiento de mis datos.
       meeting:
-        guest_registrations_enabled: Permitir inscripciones sin cuenta
-        guest_registrations_privacy_text: Información sobre protección de datos para
-          las inscripciones sin cuenta
+        guest_registrations_enabled: Permitir a las usuarias no registradas inscribirse
+          en el encuentro
+        registration_form_announcement: Aviso
+        registrations_end_at: Inscripciones aceptadas hasta
+        registrations_start_at: Inscripciones aceptadas desde
     errors:
       models:
         meeting:
@@ -19,6 +20,8 @@ es:
             guest_registrations_enabled:
               verification_required: no se puede activar porque inscribirse en este
                 encuentro requiere una verificación
+            registrations_end_at:
+              before_start: debe ser posterior al inicio de las inscripciones
   activerecord:
     errors:
       models:
@@ -28,22 +31,87 @@ es:
               user_or_guest_required: Una inscripción tiene que pertenecer a una usuaria
                 o a una persona invitada, pero no a las dos
   decidim:
+    meetings:
+      admin:
+        registration_form_responses:
+          index:
+            title: Formulario de inscripción
+          show:
+            title: Formulario de inscripción
+        registration_form_settings:
+          edit:
+            title: Formulario de inscripción
     meetings_guest_registrations:
       admin:
+        registration_form:
+          edit:
+            default_heading: Si dejas el título vacío, el formulario se titula "Inscripción
+              a" seguido del título del encuentro. Si dejas la descripción vacía,
+              muestra la fecha, la hora y la ubicación del encuentro, y se actualiza
+              cuando cambian.
+            title: Formulario de inscripción
+          edit_questions:
+            title: Formulario de inscripción
+          fixed_questions:
+            help: 'Las usuarias no registradas siempre responden estos dos campos
+              antes de las preguntas del formulario. No se pueden editar ni borrar,
+              y no se piden a las personas que han iniciado sesión: Decidim toma el
+              nombre y el correo electrónico de su cuenta.'
+            label: Fijo y obligatorio
+          title: Formulario de inscripción
+        registration_form_menu:
+          main: Principal
+          questions: Preguntas
+          responses: Respuestas
+          settings: Configuración
+        registration_form_responses:
+          email: Correo electrónico
+          index:
+            empty: Todavía no hay ninguna respuesta al formulario de inscripción.
+          name: Nombre
+          show_response: Ver las respuestas
+        registration_form_settings:
+          destroy_registration_data:
+            success: Se han borrado los datos de inscripciones.
+          edit:
+            registration_data:
+              button: Borrar datos de inscripciones
+              confirm: "¿Seguro que quieres borrar los datos de inscripciones de este
+                encuentro? Esta acción no se puede deshacer."
+              help: Borra las inscripciones de las usuarias no registradas (nombre
+                y correo electrónico) y las respuestas al formulario de inscripción
+                de todas las inscripciones. Las usuarias registradas siguen inscritas
+                y, si lo eligieron, siguen en la lista pública de asistentes. No se
+                borra nada automáticamente. Esta acción no se puede deshacer.
+              title: Borrar datos de inscripciones
+            registration_form_announcement_help: Opcional. Texto que se muestra encima
+              del formulario de inscripción, a las usuarias registradas y a las no
+              registradas.
+            registrations_end_at_help: Opcional. Después de esta fecha nadie puede
+              inscribirse, esté registrada o no.
+            registrations_start_at_help: Opcional. Antes de esta fecha nadie puede
+              inscribirse, esté registrada o no.
+            save: Guardar
+          update:
+            invalid: Ha habido un problema al guardar la configuración del formulario
+              de inscripción.
+            success: La configuración del formulario de inscripción se ha guardado
+              correctamente.
         registrations:
           form:
-            guest_registrations_enabled_help: Las personas sin cuenta podrán inscribirse
-              con su nombre, correo electrónico y teléfono. No se puede activar si
-              inscribirse en el encuentro requiere una verificación.
-            guest_registrations_inactive: 'Las inscripciones sin cuenta están activadas,
-              pero no funcionan: ahora inscribirse en este encuentro requiere una
-              verificación. Quita la verificación o desactiva la opción.'
-            guest_registrations_privacy_text_help: Obligatorio si se permiten las
-              inscripciones sin cuenta. Se muestra en el formulario de inscripción
-              de las personas sin cuenta.
+            guest_registrations_enabled_help: 'Si está activado, no será necesario
+              iniciar sesión para inscribirse: las usuarias no registradas se inscribirán
+              con su nombre y correo electrónico. No se puede activar si inscribirse
+              en el encuentro requiere una verificación.'
+            guest_registrations_inactive: 'Las inscripciones de usuarias no registradas
+              están activadas, pero no funcionan: ahora inscribirse en este encuentro
+              requiere una verificación. Quita la verificación o desactiva la opción.'
         registrations_attendees:
-          phone: Teléfono
           registration_type: Tipo
+      admin_log:
+        meeting:
+          delete_registration_data: "%{user_name} ha borrado los datos de inscripciones
+            del encuentro %{resource_name} en el espacio %{space_name}"
       guest_registrations:
         cancel:
           confirm: Cancelar mi inscripción
@@ -63,25 +131,34 @@ es:
         destroy:
           invalid: No se ha podido cancelar tu inscripción.
           success: Tu inscripción se ha cancelado.
+        disable_notifications:
+          success: Has desactivado las notificaciones de este encuentro. Tu inscripción
+            sigue activa.
         new:
           back: Volver al encuentro
-          intro: Puedes inscribirte sin cuenta. Usaremos estos datos para gestionar
-            tu inscripción y para contactar contigo sobre este encuentro.
-          phone_help: Las organizadoras solo lo usarán para contactar contigo sobre
-            este encuentro.
-          privacy_agreement: He leído y acepto la información sobre protección de
-            datos
+          intro: Puedes inscribirte sin iniciar sesión. Usaremos estos datos para
+            gestionar tu inscripción y para contactar contigo sobre este encuentro.
           submit: Inscribirme
           submit_waitlist: Apuntarme a la lista de espera
-          title: Inscripción al encuentro
-          tos_agreement: Acepto las condiciones de inscripción
+          tos_agreement: He leído y entendido la política de privacidad y acepto el
+            tratamiento de mis datos.
           waitlist_notice: No quedan plazas. Si te inscribes, entrarás en la lista
             de espera y te avisaremos por correo electrónico si queda una plaza libre.
         not_allowed:
           cancel: Esta inscripción ya no se puede cancelar.
-          create: Las inscripciones sin cuenta no están disponibles en este encuentro.
+          create: Las usuarias no registradas no pueden inscribirse en este encuentro.
           destroy: Esta inscripción ya no se puede cancelar.
-          new: Las inscripciones sin cuenta no están disponibles en este encuentro.
+          disable_notifications: Este enlace no es válido para este encuentro.
+          new: Las usuarias no registradas no pueden inscribirse en este encuentro.
+          notifications: Este enlace no es válido para este encuentro.
+        notifications:
+          body_html: 'Si las desactivas, dejarás de recibir correos sobre el encuentro
+            «%{title}»: cambios de fecha, hora o lugar, cancelación y recordatorios.
+            Tu inscripción seguirá activa y la plaza seguirá reservada. Si no puedes
+            asistir, cancela la inscripción desde el enlace del correo de confirmación.'
+          confirm: Desactivar las notificaciones
+          invalid_token: Este enlace no es válido o la inscripción se ha cancelado.
+          title: Desactivar las notificaciones de este encuentro
       mailer:
         already_registered:
           body_html: Alguien ha intentado inscribir esta dirección de correo en el
@@ -105,6 +182,8 @@ es:
           body_html: Ha cambiado la fecha, la hora o el lugar del encuentro <a href="%{url}">%{title}</a>.
             Estos son los nuevos datos.
           subject: 'Cambios en el encuentro: %{meeting_title}'
+        notifications_link_html: Si no quieres seguir recibiendo notificaciones de
+          este encuentro, puedes <a href="%{url}">desactivar las notificaciones</a>.
         online_meeting_html: 'Conéctate al encuentro: <a href="%{url}">%{url}</a>'
         promoted:
           body_html: Ha quedado una plaza libre y tu inscripción en el encuentro <a
@@ -126,6 +205,16 @@ es:
           subject: 'Lista de espera: %{meeting_title}'
         when: 'Cuándo:'
         where: 'Dónde:'
+      registration_form:
+        dates:
+          label: 'Fecha y hora:'
+          same_day: "%{date}, de %{start_time} a %{end_time}"
+          several_days: del %{start} al %{end}
+        default_title: Inscripción a «%{title}»
+        location:
+          hybrid: "%{place} y en línea"
+          label: 'Ubicación:'
+          online: En línea
       registration_type:
-        guest: Sin cuenta
-        user: Con cuenta
+        guest: No registrada
+        user: Registrada

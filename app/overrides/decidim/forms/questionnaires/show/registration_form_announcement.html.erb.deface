@@ -1,0 +1,4 @@
+<!-- insert_after "erb[loud]:contains('decidim/shared/component_announcement')" -->
+<% if questionnaire_for.is_a?(Decidim::Meetings::Meeting) %>
+  <%= render "decidim/meetings_guest_registrations/shared/registration_form_announcement", meeting: questionnaire_for %>
+<% end %>

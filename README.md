@@ -4,9 +4,9 @@
 [![[CI] Test](https://github.com/Platoniq/decidim-module-meetings_guest_registrations/actions/workflows/test.yml/badge.svg)](https://github.com/Platoniq/decidim-module-meetings_guest_registrations/actions/workflows/test.yml)
 [![Coverage Status](https://coveralls.io/repos/github/Platoniq/decidim-module-meetings_guest_registrations/badge.svg?branch=main)](https://coveralls.io/github/Platoniq/decidim-module-meetings_guest_registrations?branch=main)
 
-Registrations to Decidim meetings for people without an account.
+Registrations to Decidim meetings for unregistered users (people without an account or without a session).
 
-In the meetings that enable it, a visitor without session can register by giving their name and surname, email and phone. Signed in participants keep using the regular Decidim flow.
+In the meetings that enable it, a visitor without session can register by giving their name and surname and email. Signed in participants keep using the regular Decidim flow.
 
 ## How it works
 
@@ -15,26 +15,39 @@ In the meetings that enable it, a visitor without session can register by giving
 - One registration per email and meeting, enforced with a unique index on a HMAC of the normalized email (the key is derived from `secret_key_base`).
 - The same person cannot take two places. A guest cannot register with the email of a guest or a user already registered to the meeting. The form answers as if the registration had been made and the owner of the address gets an e-mail saying they were already registered, so the form does not reveal who attends a meeting. When a signed in user joins a meeting where they registered as a guest with the same email, the user takes over that registration: it keeps its status, code and place in the waiting list, and the guest data is deleted. Guest emails are not confirmed, so rejecting the user would let anyone block them by registering their email first. Only confirmed accounts take over a guest registration.
 - Guests receive e-mails in the language they used to register and in the time zone of the organization: confirmation (with `.ics`, QR if registration codes are enabled, custom content and a cancellation link), waiting list, place obtained from the waiting list, changes of date, time or place, cancellation of the meeting (withdrawn, unpublished or trashed), the reminder before the meeting (with the custom reminder message, if any) and the confirmation of their own cancellation.
+- The e-mails about a registration include, next to the cancellation link, a link to turn off the notifications of the meeting. It opens a confirmation page and nothing changes until the guest presses the button (some e-mail clients open the links). Afterwards the guest gets no e-mails about changes, cancellation or reminders of that meeting, and the registration stays active. The link uses its own `generates_token_for` purpose, so it cannot cancel the registration.
 - Online and hybrid meetings: registered guests get the online meeting link by e-mail (confirmation, changes and reminder), because the meeting page only shows it to signed in or registered users when its access is restricted.
 - Nothing is sent about a meeting that is no longer active (unpublished, withdrawn, hidden or trashed), apart from the cancellation itself.
 - While the component or the participatory space is unpublished, the changes and the reminder are not sent (the same filter Decidim applies to followers). It is taken as temporary: no cancellation is sent. The e-mails about the guest's own registration are still sent (for example, the place after leaving the waiting list), as Decidim does for users.
 - Unpublishing a meeting cancels it for guests, also while its component or space is unpublished: they get the cancellation e-mail and their registrations are deleted. If the meeting is published again, they have to register again.
 - The cancellation link uses `generates_token_for`; it stops working when the registration is destroyed. A registration cannot be cancelled once the meeting has started or the attendance has been validated. In a withdrawn meeting the guest can still cancel (and so delete their data), but the waiting list is not promoted.
-- Jobs and e-mails are enqueued after the transaction commits. When a job has to carry guest data (the registration no longer exists), the data is encrypted with `Decidim::AttributeEncryptor`, so it is not in clear in the logs or in the queue. Name, email and phone are also filtered from the request logs.
+- Jobs and e-mails are enqueued after the transaction commits. When a job has to carry guest data (the registration no longer exists), the data is encrypted with `Decidim::AttributeEncryptor`, so it is not in clear in the logs or in the queue. Name and email are also filtered from the request logs.
 - Guests never appear in the public list of attendees and do not count in the "Participants" statistic of the space.
 
 ## Admin
 
-In the registrations settings of a meeting there are two new fields:
+In the registrations settings of a meeting there is a new option, **Allow unregistered users to register to the meeting** (disabled by default). Its texts follow the ones of the surveys ("Allow unregistered users to respond to the survey").
 
-- **Allow registrations without an account** (disabled by default).
-- **Data protection information**, mandatory when the option is enabled. It is shown in the guest registration form, together with the registration terms.
+The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do.
 
 The option cannot be enabled when the `join` or `join_waitlist` actions require a verification available in the organization, at component or at meeting level: a guest has no account to be verified. If a verification is added later, guest registrations stop working and the registrations settings page shows a warning.
 
 Copying a meeting copies these settings too.
 
-The list of registrations shows the phone and the type (with or without account), and the export includes the guest data, phone, type and the registration form responses of guests.
+### Registration form
+
+The registration form of a meeting has the tabs of the surveys. The "Registration form" button of the registrations page opens it, and the "Manage questions" button is replaced by the tabs:
+
+- **Main**: title, description and terms of service of the form (as in Decidim). Unlike the surveys, the title is optional. When the title is empty, the form is titled "Registration for" followed by the title of the meeting. When the description is empty, it shows the date, time and location of the meeting, so it follows their changes. Both apply to the form with and without session.
+- **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
+- **Responses**: the people who responded the registration form, registered or not, with the "User status" column (Registered / Unregistered), as the responses tab of the surveys. The detail shows the name and email (from the account, or from the guest data) and the responses. The tab shows how many people responded. Cancelled registrations do not appear, because their responses are deleted with them.
+- **Settings**: the registration period ("Registrations accepted from" and "Registrations accepted until", both optional). Outside the period nobody can register, with or without an account: the button is not shown and the forms do not accept registrations. Invitations sent by the admins are not affected.
+
+  The settings tab also has an **Announcement**, shown above the registration form (of guests, and of users when the meeting has a registration form), as the announcement of the surveys.
+
+  It also has **Delete registration data**, which the admin uses when they decide (nothing is deleted automatically; the 3 months of the Decidim privacy warning are a recommendation). After a confirmation it deletes the registrations of unregistered users (name and email) and the registration form responses of every registration. Registrations of users are kept, because "Show my attendance publicly" is stored in the registration: deleting it would remove them from the public list of attendees. Guests are not e-mailed. The action is in the admin log, and the questions of the form become editable again (Decidim only lets them be edited while there are no responses).
+
+The list of registrations shows the type (registered or unregistered), and the export includes the guest data, type and the registration form responses of guests.
 
 ## Installation
 
@@ -60,8 +73,12 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
-- `decidim/meetings/admin/registrations/_form`: the two new fields and the warning when they have no effect.
-- `decidim/meetings/admin/registrations_attendees/index`: phone and type columns, and preloading of users and guest data.
+- `decidim/meetings/admin/registrations/_form`: the new option, right after "Registrations enabled", and the warning when it has no effect.
+- `decidim/forms/questionnaires/show`: the title and description of the registration form (see above), its announcement and, when the form has no questions, the "Show my attendance publicly" and terms checkboxes instead of the "No questions configured" message (Decidim does not let signed in users register to an enabled form without questions). Only for meetings.
+- `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
+- `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.
+
+The pages of the registration form use the module templates (`app/views/decidim/meetings_guest_registrations/admin/registration_form/`), which add the tabs to the core ones. `RegistrationFormController` is extended to use them and to stay in the tab after saving.
 
 Deface does not apply to cell templates, so the module owns copies of `decidim/meetings/join_meeting_button/show.erb` and `waitlist_button.erb` (`app/cells/`). They are the core templates plus one branch that takes visitors to the guest form (marked with `Added by decidim-meetings_guest_registrations`).
 
@@ -88,7 +105,6 @@ The public guest pages are served by `Decidim::Meetings::GuestRegistrationsContr
 
 - The email is not confirmed: the place is booked when the form is sent. The form has an invisible captcha and one registration per email and meeting.
 - Guests cannot turn their registration into an account.
-- No SMS: the phone is only for the organizers.
 
 ## Testing
 

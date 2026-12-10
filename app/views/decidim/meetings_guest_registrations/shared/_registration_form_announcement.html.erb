@@ -1,0 +1,6 @@
+<% announcement = translated_attribute(meeting.registration_form_announcement) %>
+<% if strip_tags(announcement.to_s).present? %>
+  <div class="registration-form__announcement" id="registration-form-announcement">
+    <%= cell("decidim/announcement", decidim_sanitize_editor_admin(announcement)) %>
+  </div>
+<% end %>

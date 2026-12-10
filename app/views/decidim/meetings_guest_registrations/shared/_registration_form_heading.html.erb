@@ -1,0 +1,23 @@
+<div class="text-center py-10">
+  <h1 class="title-decorator inline-block text-left mb-12">
+    <%= registration_form_title(meeting) %>
+  </h1>
+
+  <div id="registration-form-description" class="text-left editor-content">
+    <% if registration_form_description?(meeting) %>
+      <%= decidim_sanitize_editor_admin translated_attribute(meeting.questionnaire.description) %>
+    <% else %>
+      <p>
+        <strong><%= t("decidim.meetings_guest_registrations.registration_form.dates.label") %></strong>
+        <%= registration_form_dates(meeting) %>
+      </p>
+      <% location = registration_form_location(meeting) %>
+      <% if location.present? %>
+        <p>
+          <strong><%= t("decidim.meetings_guest_registrations.registration_form.location.label") %></strong>
+          <%= location %>
+        </p>
+      <% end %>
+    <% end %>
+  </div>
+</div>

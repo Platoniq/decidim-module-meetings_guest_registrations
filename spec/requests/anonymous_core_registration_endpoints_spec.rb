@@ -15,8 +15,7 @@ describe "Core registration endpoints without session" do
            available_slots: 1,
            reserved_slots: 0,
            registration_form_enabled: true,
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
   end
   let(:question) { create(:questionnaire_question, questionnaire: meeting.questionnaire) }
   let!(:guest) { create(:guest_registration, meeting:) }

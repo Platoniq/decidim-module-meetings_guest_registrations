@@ -1,0 +1,25 @@
+<%# A registration form without questions still asks participants with an account
+    whether to show their attendance and to accept the terms, as the core does
+    at the end of the questionnaire. %>
+<% can_participate = current_participatory_space.can_participate?(current_user) %>
+
+<% unless can_participate %>
+  <%= cell("decidim/announcement", { title: t("decidim.forms.questionnaires.show.questionnaire_for_members.title"), body: t("decidim.forms.questionnaires.show.questionnaire_for_members.body") }, callout_class: "alert") %>
+<% end %>
+
+<%= decidim_form_for(@form, url: update_url, method: :post, html: { class: "form response-questionnaire" }, data: { "safe-path" => form_path }) do |form| %>
+  <%= invisible_captcha %>
+
+  <div class="response-questionnaire__footer">
+    <%= cell("decidim/public_participation", form) %>
+
+    <div class="response-questionnaire__tos">
+      <%= form.check_box :tos_agreement, label: t("decidim.forms.questionnaires.show.tos_agreement"), id: "questionnaire_tos_agreement", disabled: !can_participate %>
+      <div>
+        <%= decidim_sanitize_editor translated_attribute questionnaire.tos %>
+      </div>
+    </div>
+
+    <%= cell("decidim/forms/step_navigation", 0, total_steps: 1, button_disabled: !can_participate, form:) %>
+  </div>
+<% end %>

@@ -1,0 +1,3 @@
+<% if notifications_url.present? %>
+  <p class="email-instructions"><%= t("decidim.meetings_guest_registrations.mailer.notifications_link_html", url: notifications_url) %></p>
+<% end %>

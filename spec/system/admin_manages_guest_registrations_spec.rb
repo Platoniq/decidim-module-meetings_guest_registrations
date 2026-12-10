@@ -18,28 +18,25 @@ describe "Admin manages guest registrations" do
   it "enables guest registrations" do
     visit edit_registrations_path
 
-    check "Allow registrations without an account"
-    fill_in_i18n_editor(
-      :meeting_guest_registrations_privacy_text,
-      "#meeting-guest_registrations_privacy_text-tabs",
-      en: "Data protection",
-      es: "Protección de datos",
-      ca: "Protecció de dades"
-    )
+    check "Allow unregistered users to register to the meeting"
     click_on "Save"
 
     expect(page).to have_admin_callout("Meeting registrations settings successfully saved")
     expect(meeting.reload.guest_registrations_enabled).to be(true)
   end
 
-  it "requires the privacy text" do
+  it "shows the option right after opening the registrations" do
     visit edit_registrations_path
 
-    check "Allow registrations without an account"
-    click_on "Save"
+    names = page.all(".card-section input[type='checkbox']").map { |input| input[:name] }.first(3)
+    expect(names).to eq(%w(meeting[registrations_enabled] meeting[guest_registrations_enabled] meeting[registration_form_enabled]))
+  end
 
-    expect(page).to have_admin_callout("There was a problem saving the registration settings")
-    expect(meeting.reload.guest_registrations_enabled).to be(false)
+  it "does not add a data protection field: the registration terms are used" do
+    visit edit_registrations_path
+
+    expect(page).to have_no_css("#meeting-guest_registrations_privacy_text-tabs")
+    expect(page).to have_css("#meeting-registration_terms-tabs")
   end
 
   context "when joining requires a verification" do
@@ -50,8 +47,7 @@ describe "Admin manages guest registrations" do
     it "cannot enable guest registrations" do
       visit edit_registrations_path
 
-      check "Allow registrations without an account"
-      fill_in_i18n_editor(:meeting_guest_registrations_privacy_text, "#meeting-guest_registrations_privacy_text-tabs", en: "Data protection")
+      check "Allow unregistered users to register to the meeting"
       click_on "Save"
 
       expect(page).to have_content("requires a verification")
@@ -61,19 +57,19 @@ describe "Admin manages guest registrations" do
 
   context "when the option is enabled but a verification was added later" do
     before do
-      meeting.update!(guest_registrations_enabled: true, guest_registrations_privacy_text: { en: "Privacy" })
+      meeting.update!(guest_registrations_enabled: true)
       current_component.update!(permissions: { "join" => { "authorization_handlers" => { "dummy_authorization_handler" => {} } } })
     end
 
     it "warns the admin" do
       visit edit_registrations_path
 
-      expect(page).to have_content("Registrations without an account are enabled, but they are not working")
+      expect(page).to have_content("Registrations of unregistered users are enabled, but they are not working")
     end
   end
 
   context "with guests registered" do
-    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org", phone: "+34 600 123 456") }
+    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org") }
     let!(:user_registration) { create(:registration, meeting:) }
 
     def attendees_path
@@ -84,20 +80,19 @@ describe "Admin manages guest registrations" do
       visit attendees_path
 
       headers = page.all("#meeting-invites thead th").map(&:text)
-      expect(headers.index("Phone")).to eq(headers.index("Email") + 1)
-      expect(headers.index("Type")).to eq(headers.index("Phone") + 1)
+      expect(headers).not_to include("Phone")
+      expect(headers.index("Type")).to eq(headers.index("Email") + 1)
       expect(page.all("#meeting-invites tbody tr").size).to eq(2)
 
       within "tr[data-id='#{guest.registration.id}']" do
         expect(page).to have_content("Ana Guest")
         expect(page).to have_content("ana@example.org")
-        expect(page).to have_content("+34 600 123 456")
-        expect(page).to have_content("Without account")
+        expect(page).to have_content("Unregistered")
       end
 
       within "tr[data-id='#{user_registration.id}']" do
         expect(page).to have_content(user_registration.user.name)
-        expect(page).to have_content("With account")
+        expect(page).to have_content("Registered")
       end
     end
 
