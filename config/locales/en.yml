@@ -47,6 +47,8 @@ en:
             defaults_help: 'The title and the description are the ones participants
               will see. They start with the title of the meeting and its date, time
               and location: if you change them in the meeting, review the description.'
+            terms_help: The terms that participants accept are the "Registration terms"
+              of the registrations settings of the meeting.
             title: Registration form
           edit_questions:
             title: Registration form

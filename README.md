@@ -28,7 +28,7 @@ In the meetings that enable it, a visitor without session can register by giving
 
 In the registrations settings of a meeting there is a new option, **Allow unregistered users to register to the meeting** (disabled by default). Its texts follow the ones of the surveys ("Allow unregistered users to respond to the survey").
 
-The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do.
+The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do. The registration form of signed in users shows the same text below the Decidim checkbox ("By participating you accept its Terms of Service"), with or without questions: the form has no terms of service of its own.
 
 The option cannot be enabled when the `join` or `join_waitlist` actions require a verification available in the organization, at component or at meeting level: a guest has no account to be verified. If a verification is added later, guest registrations stop working and the registrations settings page shows a warning.
 
@@ -38,7 +38,7 @@ Copying a meeting copies these settings too.
 
 The registration form of a meeting has the tabs of the surveys. The "Registration form" button of the registrations page opens it, and the "Manage questions" button is replaced by the tabs:
 
-- **Main**: title and description of the form. They start with the ones made from the meeting, so the admin sees what participants will see: "Registration for" followed by the title of the meeting, and its date, time and location. They are saved as they are and do not follow later changes of the meeting (the tab reminds the admin to review the description). Unlike the surveys, the title is optional: a form saved without title or description shows the ones made from the meeting at that moment. Both apply to the form with and without session.
+- **Main**: title and description of the form. The Decidim "Terms of service" field is not shown: the meeting **Registration terms** are used. They start with the ones made from the meeting, so the admin sees what participants will see: "Registration for" followed by the title of the meeting, and its date, time and location. They are saved as they are and do not follow later changes of the meeting (the tab reminds the admin to review the description). Unlike the surveys, the title is optional: a form saved without title or description shows the ones made from the meeting at that moment. Both apply to the form with and without session.
 - **Questions**: the questions of the form (as in Decidim, including choosing a template). When unregistered users can register, the name and email they always answer are shown above the questions as fixed and mandatory fields. They are not questions of the questionnaire: they cannot be edited, removed or moved, they are not numbered, and they do not prevent choosing a template.
 - **Responses**: the people who responded the registration form, registered or not, with the "User status" column (Registered / Unregistered), as the responses tab of the surveys. The detail shows the name and email (from the account, or from the guest data) and the responses. The tab shows how many people responded. Cancelled registrations do not appear, because their responses are deleted with them.
 - **Settings**: the registration period ("Registrations accepted from" and "Registrations accepted until", both optional). Outside the period nobody can register, with or without an account: the button is not shown and the forms do not accept registrations. Invitations sent by the admins are not affected.
@@ -74,6 +74,7 @@ Ruby classes are extended by prepending `*Override` modules in `config.to_prepar
 Views are changed with [deface](https://github.com/spree/deface), in `app/overrides/`:
 
 - `decidim/meetings/admin/registrations/_form`: the new option, right after "Registrations enabled", and the warning when it has no effect.
+- `decidim/forms/questionnaires/_questionnaire`: the meeting "Registration terms" below the terms checkbox, instead of the terms of the questionnaire. Only for meetings.
 - `decidim/forms/questionnaires/show`: the title and description of the registration form (see above), its announcement and, when the form has no questions, the "Show my attendance publicly" and terms checkboxes instead of the "No questions configured" message (Decidim does not let signed in users register to an enabled form without questions). Only for meetings.
 - `decidim/meetings/admin/registrations/edit`: removes the "Manage questions" button, replaced by the tabs of the registration form.
 - `decidim/meetings/admin/registrations_attendees/index`: type column, and preloading of users and guest data.

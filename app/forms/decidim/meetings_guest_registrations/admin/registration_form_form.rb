@@ -6,14 +6,12 @@ module Decidim
       # The main information of the registration form of a meeting.
       #
       # The title and description start with the ones made from the meeting, so
-      # the admin sees what the participants will see. Unlike the surveys, the
-      # title is optional.
+      # the admin sees what the participants will see. The form has no terms of
+      # its own: the meeting "Registration terms" are used.
       class RegistrationFormForm < Decidim::Forms::Admin::QuestionnaireForm
         mimic :questionnaire
 
         clear_validators!
-
-        validates :tos, translatable_presence: true
 
         def map_model(questionnaire)
           meeting = questionnaire.questionnaire_for

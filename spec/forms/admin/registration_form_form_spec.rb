@@ -14,18 +14,10 @@ module Decidim::MeetingsGuestRegistrations::Admin
     let(:questionnaire) { meeting.questionnaire }
 
     describe "from params" do
-      subject(:form) { described_class.from_params(questionnaire: { title: { en: "" }, description: { en: "" }, tos: }).with_context(current_organization: organization) }
+      subject(:form) { described_class.from_params(questionnaire: { title: { en: "" }, description: { en: "" }, tos: { en: "" } }) }
 
-      let(:tos) { { en: "Form terms" } }
-
-      it "does not require a title" do
+      it "requires neither a title nor terms" do
         expect(form).to be_valid
-      end
-
-      context "without terms" do
-        let(:tos) { { en: "" } }
-
-        it { is_expected.to be_invalid }
       end
     end
 

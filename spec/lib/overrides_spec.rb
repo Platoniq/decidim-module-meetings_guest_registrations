@@ -44,7 +44,10 @@ checksums = [
   {
     package: "decidim-forms",
     files: {
+      "/app/forms/decidim/forms/admin/questionnaire_form.rb" => "6af3ee359b5abd788a62c0ca4a860752",
+      "/app/views/decidim/forms/admin/questionnaires/_form.html.erb" => "8f17405de36aa3d47f42941d91c0a341",
       "/app/views/decidim/forms/admin/questionnaires/edit.html.erb" => "b9b8c20db2fb116a36363b21b98736cf",
+      "/app/views/decidim/forms/questionnaires/_questionnaire.html.erb" => "18e9ea2f277264e4738b8de3e32886a1",
       "/app/views/decidim/forms/questionnaires/show.html.erb" => "6dd774a19754dc24f1071ec10019b451"
     }
   },

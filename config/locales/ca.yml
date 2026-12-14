@@ -48,6 +48,9 @@ ca:
             defaults_help: 'El títol i la descripció són els que veuran les participants.
               Comencen amb el títol de la trobada i la seva data, hora i ubicació:
               si els canvies a la trobada, revisa la descripció.'
+            terms_help: Els termes que accepten les participants són els "Termes i
+              condicions d'inscripció" de la configuració de les inscripcions de la
+              trobada.
             title: Formulari d'inscripció
           edit_questions:
             title: Formulari d'inscripció

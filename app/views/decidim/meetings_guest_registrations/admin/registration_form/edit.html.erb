@@ -7,10 +7,10 @@
 <% else %>
   <div class="grid-cols-1 2xl:mr-80">
     <div class="item__edit-form pb-24">
-      <%= cell("decidim/announcement", t(".defaults_help")) %>
+      <%= cell("decidim/announcement", safe_join([tag.p(t(".defaults_help")), tag.p(t(".terms_help"))])) %>
 
       <%= decidim_form_for(@form, url: update_url, method: :put, html: { id: "registration-form-form", class: "form-defaults form edit_questionnaire" }) do |form| %>
-        <%= render partial: "decidim/forms/admin/questionnaires/form", object: form %>
+        <%= render "decidim/meetings_guest_registrations/admin/registration_form/main_form", form: %>
       <% end %>
     </div>
 

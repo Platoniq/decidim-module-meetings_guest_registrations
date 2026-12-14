@@ -75,6 +75,11 @@ describe "Admin manages the registration form" do
       expect(translated(meeting.questionnaire.reload.title)).to eq("Registration for \"#{translated(meeting.title)}\"")
       expect(translated(meeting.questionnaire.description)).to include("Date and time:")
     end
+
+    it "has no terms: the ones of the registrations settings are used" do
+      expect(page).to have_no_css("#questionnaire-tos-tabs")
+      expect(page).to have_content("The terms that participants accept are the \"Registration terms\"")
+    end
   end
 
   describe "fixed fields of unregistered users" do

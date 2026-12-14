@@ -48,6 +48,9 @@ es:
             defaults_help: 'El título y la descripción son los que verán las participantes.
               Empiezan con el título del encuentro y su fecha, hora y ubicación: si
               los cambias en el encuentro, revisa la descripción.'
+            terms_help: Los términos que aceptan las participantes son los "Términos
+              y condiciones de inscripción" de la configuración de las inscripciones
+              del encuentro.
             title: Formulario de inscripción
           edit_questions:
             title: Formulario de inscripción

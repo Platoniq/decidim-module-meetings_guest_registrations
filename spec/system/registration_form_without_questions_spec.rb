@@ -30,7 +30,8 @@ describe "Registration form without questions" do
     expect(page).to have_no_content("No questions configured for this form yet.")
     expect(page).to have_field("public_participation")
     expect(page).to have_field("questionnaire_tos_agreement")
-    expect(page).to have_content("The terms of the form")
+    expect(page).to have_content("The registration terms")
+    expect(page).to have_no_content("The terms of the form")
   end
 
   it "registers them and tells them so" do

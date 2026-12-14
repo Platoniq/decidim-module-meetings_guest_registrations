@@ -78,5 +78,12 @@ describe "Registration form heading" do
 
     it_behaves_like "a heading made from the meeting"
     it_behaves_like "the heading written by the admin"
+
+    it "shows the registration terms of the meeting, not the ones of the form" do
+      within ".response-questionnaire__tos" do
+        expect(page).to have_content("The registration terms")
+        expect(page).to have_no_content("Form terms")
+      end
+    end
   end
 end
