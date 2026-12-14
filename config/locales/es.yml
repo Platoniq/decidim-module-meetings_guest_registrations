@@ -220,3 +220,6 @@ es:
       registration_type:
         guest: No registrada
         user: Registrada
+      registrations:
+        tos_agreement_required: Tienes que aceptar los términos y condiciones para
+          inscribirte.

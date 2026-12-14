@@ -220,3 +220,5 @@ ca:
       registration_type:
         guest: No registrada
         user: Registrada
+      registrations:
+        tos_agreement_required: Has d'acceptar els termes i condicions per inscriure't.

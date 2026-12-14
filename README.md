@@ -28,7 +28,7 @@ In the meetings that enable it, a visitor without session can register by giving
 
 In the registrations settings of a meeting there is a new option, **Allow unregistered users to register to the meeting** (disabled by default). Its texts follow the ones of the surveys ("Allow unregistered users to respond to the survey").
 
-The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do. The registration form of signed in users shows the same text below the Decidim checkbox ("By participating you accept its Terms of Service"), with or without questions: the form has no terms of service of its own.
+The data protection information is the Decidim **Registration terms** field, which is already mandatory when registrations are enabled. The guest registration form shows a single checkbox ("I have read and understood the privacy policy and I accept the processing of my data.") with that text below, as the surveys do. The registration form of signed in users shows the same text below the Decidim checkbox ("By participating you accept its Terms of Service"), with or without questions: the form has no terms of service of its own. Without a registration form, the registration modal of signed in users has the same mandatory checkbox above the terms.
 
 The option cannot be enabled when the `join` or `join_waitlist` actions require a verification available in the organization, at component or at meeting level: a guest has no account to be verified. If a verification is added later, guest registrations stop working and the registrations settings page shows a warning.
 
@@ -81,7 +81,7 @@ Views are changed with [deface](https://github.com/spree/deface), in `app/overri
 
 The pages of the registration form use the module templates (`app/views/decidim/meetings_guest_registrations/admin/registration_form/`), which add the tabs to the core ones. `RegistrationFormController` is extended to use them and to stay in the tab after saving.
 
-Deface does not apply to cell templates, so the module owns copies of `decidim/meetings/join_meeting_button/show.erb` and `waitlist_button.erb` (`app/cells/`). They are the core templates plus one branch that takes visitors to the guest form (marked with `Added by decidim-meetings_guest_registrations`).
+Deface does not apply to cell templates, so the module owns copies of `decidim/meetings/join_meeting_button/show.erb`, `waitlist_button.erb` and `registration_modal.erb` (`app/cells/`). The first two are the core templates plus one branch that takes visitors to the guest form. The modal (used by signed in users when the meeting has no registration form) adds the mandatory terms checkbox, also checked by `JoinMeetingForm` and by the `create` and `join_waitlist` actions. The changes are marked with `Added by decidim-meetings_guest_registrations`.
 
 The module cell path goes right before the decidim-meetings one, so an application copy of these templates wins over the module. If your application overrides them, add the guest branch to your copy:
 

@@ -7,7 +7,7 @@ describe Decidim::Meetings::JoinWaitlist do
 
   let(:meeting) { create(:meeting, :published, :with_registrations_enabled, available_slots: 1, reserved_slots: 0) }
   let(:user) { create(:user, :confirmed, organization: meeting.organization, email: "ana@example.org") }
-  let(:form) { Decidim::Meetings::JoinMeetingForm.from_params(public_participation: false).with_context(current_user: user) }
+  let(:form) { Decidim::Meetings::JoinMeetingForm.from_params(public_participation: false, tos_agreement: true).with_context(current_user: user) }
   let!(:guest) { create(:guest_registration, meeting:, email: "ana@example.org") }
 
   before { allow(Decidim::Meetings).to receive(:waiting_list_enabled).and_return(true) }

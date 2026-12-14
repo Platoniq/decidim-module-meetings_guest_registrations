@@ -161,16 +161,30 @@ describe "Guest registration" do
 
     before { login_as user, scope: :user }
 
-    it "keeps the regular flow" do
+    it "keeps the regular flow, accepting the terms" do
       visit_meeting
       click_on "Register"
 
       within "#meeting-registration-confirm-#{meeting.id}" do
+        expect(page).to have_content("The registration terms")
+        check "By participating you accept its Terms of Service"
         click_on "Confirm"
       end
 
       expect(page).to have_content("You have joined the meeting successfully")
       expect(meeting.registrations.last.user).to eq(user)
+    end
+
+    it "does not register without accepting the terms" do
+      visit_meeting
+      click_on "Register"
+
+      within "#meeting-registration-confirm-#{meeting.id}" do
+        click_on "Confirm"
+        expect(page).to have_field("By participating you accept its Terms of Service", checked: false)
+      end
+
+      expect(meeting.registrations.count).to eq(0)
     end
 
     it "is redirected from the guest form" do

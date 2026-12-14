@@ -13,7 +13,7 @@ describe Decidim::Meetings::JoinMeeting do
            component:, available_slots: 10, reserved_slots: 0, registration_form_enabled:)
   end
   let(:user) { create(:user, :confirmed, organization:, email: "ana@example.org") }
-  let(:form) { Decidim::Meetings::JoinMeetingForm.from_params(public_participation: true).with_context(current_user: user) }
+  let(:form) { Decidim::Meetings::JoinMeetingForm.from_params(public_participation: true, tos_agreement: true).with_context(current_user: user) }
   let!(:guest) { create(:guest_registration, meeting:, email: "ANA@example.org") }
   let(:registration) { guest.registration }
 

@@ -101,6 +101,7 @@ module Decidim
         Decidim::Meetings::Meeting.prepend(Decidim::MeetingsGuestRegistrations::MeetingOverride)
         Decidim::Meetings::Registration.prepend(Decidim::MeetingsGuestRegistrations::RegistrationOverride)
 
+        Decidim::Meetings::JoinMeetingForm.prepend(Decidim::MeetingsGuestRegistrations::JoinMeetingFormOverride)
         Decidim::Meetings::Admin::MeetingRegistrationsForm.prepend(Decidim::MeetingsGuestRegistrations::Admin::MeetingRegistrationsFormOverride)
         Decidim::Meetings::Admin::UpdateRegistrations.prepend(Decidim::MeetingsGuestRegistrations::Admin::UpdateRegistrationsOverride)
         Decidim::Meetings::Admin::MarkAsAttendee.prepend(Decidim::MeetingsGuestRegistrations::Admin::MarkAsAttendeeOverride)

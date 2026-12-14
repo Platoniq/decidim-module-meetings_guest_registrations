@@ -218,3 +218,5 @@ en:
       registration_type:
         guest: Unregistered
         user: Registered
+      registrations:
+        tos_agreement_required: You have to accept the terms and conditions to register.
