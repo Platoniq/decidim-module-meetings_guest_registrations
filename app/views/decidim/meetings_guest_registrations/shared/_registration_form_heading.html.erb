@@ -4,20 +4,6 @@
   </h1>
 
   <div id="registration-form-description" class="text-left editor-content">
-    <% if registration_form_description?(meeting) %>
-      <%= decidim_sanitize_editor_admin translated_attribute(meeting.questionnaire.description) %>
-    <% else %>
-      <p>
-        <strong><%= t("decidim.meetings_guest_registrations.registration_form.dates.label") %></strong>
-        <%= registration_form_dates(meeting) %>
-      </p>
-      <% location = registration_form_location(meeting) %>
-      <% if location.present? %>
-        <p>
-          <strong><%= t("decidim.meetings_guest_registrations.registration_form.location.label") %></strong>
-          <%= location %>
-        </p>
-      <% end %>
-    <% end %>
+    <%= registration_form_description(meeting) %>
   </div>
 </div>

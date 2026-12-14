@@ -45,10 +45,9 @@ es:
       admin:
         registration_form:
           edit:
-            default_heading: Si dejas el título vacío, el formulario se titula "Inscripción
-              a" seguido del título del encuentro. Si dejas la descripción vacía,
-              muestra la fecha, la hora y la ubicación del encuentro, y se actualiza
-              cuando cambian.
+            defaults_help: 'El título y la descripción son los que verán las participantes.
+              Empiezan con el título del encuentro y su fecha, hora y ubicación: si
+              los cambias en el encuentro, revisa la descripción.'
             title: Formulario de inscripción
           edit_questions:
             title: Formulario de inscripción

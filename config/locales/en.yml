@@ -44,10 +44,9 @@ en:
       admin:
         registration_form:
           edit:
-            default_heading: If you leave the title empty, the form is titled "Registration
-              for" followed by the title of the meeting. If you leave the description
-              empty, it shows the date, time and location of the meeting, and it is
-              updated when they change.
+            defaults_help: 'The title and the description are the ones participants
+              will see. They start with the title of the meeting and its date, time
+              and location: if you change them in the meeting, review the description.'
             title: Registration form
           edit_questions:
             title: Registration form

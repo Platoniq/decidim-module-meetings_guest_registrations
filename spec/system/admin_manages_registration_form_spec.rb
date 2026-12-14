@@ -58,23 +58,22 @@ describe "Admin manages the registration form" do
 
   describe "title and description" do
     before do
-      meeting.questionnaire.update!(title: { en: "Custom title" }, description: { en: "Custom description" }, tos: { en: "Form terms" })
+      meeting.questionnaire.update!(title: { en: "" }, description: { en: "" })
+      visit routes.edit_meeting_registrations_form_path(meeting_id: meeting.id)
     end
 
-    it "explains the title and the description used when they are empty" do
-      visit routes.edit_meeting_registrations_form_path(meeting_id: meeting.id)
-
-      expect(page).to have_content("If you leave the title empty, the form is titled \"Registration for\" followed by the title of the meeting.")
+    it "shows the title and the description participants will see" do
+      expect(find_field("questionnaire_title_en").value).to eq("Registration for \"#{translated(meeting.title)}\"")
+      within("#questionnaire_description_en") { expect(page).to have_content("Date and time:") }
+      expect(page).to have_content("if you change them in the meeting, review the description")
     end
 
-    it "lets the admin leave the title empty" do
-      visit routes.edit_meeting_registrations_form_path(meeting_id: meeting.id)
-
-      fill_in_i18n(:questionnaire_title, "#questionnaire-title-tabs", en: "")
+    it "saves them as they are" do
       click_on "Save"
 
       expect(page).to have_admin_callout("Form successfully saved.")
-      expect(translated(meeting.questionnaire.reload.title)).to be_blank
+      expect(translated(meeting.questionnaire.reload.title)).to eq("Registration for \"#{translated(meeting.title)}\"")
+      expect(translated(meeting.questionnaire.description)).to include("Date and time:")
     end
   end
 

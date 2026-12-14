@@ -45,9 +45,9 @@ ca:
       admin:
         registration_form:
           edit:
-            default_heading: Si deixes el títol buit, el formulari es titula "Inscripció
-              a" seguit del títol de la trobada. Si deixes la descripció buida, mostra
-              la data, l'hora i la ubicació de la trobada, i s'actualitza quan canvien.
+            defaults_help: 'El títol i la descripció són els que veuran les participants.
+              Comencen amb el títol de la trobada i la seva data, hora i ubicació:
+              si els canvies a la trobada, revisa la descripció.'
             title: Formulari d'inscripció
           edit_questions:
             title: Formulari d'inscripció
