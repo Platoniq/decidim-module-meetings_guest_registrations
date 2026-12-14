@@ -25,12 +25,12 @@ describe "Registrations of signed in users without a registration form" do
 
   describe "POST create" do
     it "registers the user when the terms are accepted" do
-      expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { join_meeting: { tos_agreement: "1" } } }
+      expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { tos_agreement: "1" } }
         .to change(meeting.registrations, :count).by(1)
     end
 
     it "does not register the user without accepting the terms" do
-      expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { join_meeting: { public_participation: "1" } } }
+      expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { public_participation: "1" } }
         .not_to change(meeting.registrations, :count)
 
       expect(response).to redirect_to(meeting_path)
@@ -47,12 +47,12 @@ describe "Registrations of signed in users without a registration form" do
     end
 
     it "adds the user to the waiting list when the terms are accepted" do
-      expect { post router.join_waitlist_meeting_registration_path(meeting_id: meeting.id), params: { join_meeting: { tos_agreement: "1" } } }
+      expect { post router.join_waitlist_meeting_registration_path(meeting_id: meeting.id), params: { tos_agreement: "1" } }
         .to change(meeting.registrations.waiting_list, :count).by(1)
     end
 
     it "does not add the user to the waiting list without accepting the terms" do
-      expect { post router.join_waitlist_meeting_registration_path(meeting_id: meeting.id), params: { join_meeting: {} } }
+      expect { post router.join_waitlist_meeting_registration_path(meeting_id: meeting.id), params: {} }
         .not_to change(meeting.registrations, :count)
 
       expect(response).to redirect_to(meeting_path)

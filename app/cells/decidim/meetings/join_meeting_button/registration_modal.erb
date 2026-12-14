@@ -7,11 +7,12 @@
 
         <div class="form__wrapper">
           <%= cell("decidim/public_participation", form) %>
-          <%# Added by decidim-meetings_guest_registrations: the terms must be accepted, as in the registration form. %>
-          <div class="meeting__registration-modal__terms">
-            <%= form.check_box :tos_agreement, label: t("decidim.forms.questionnaires.show.tos_agreement"), id: "meeting-#{registration_action}-tos-agreement-#{model.id}", required: true %>
-            <%= registration_terms_text %>
-          </div>
+          <%# Added by decidim-meetings_guest_registrations: the terms must be accepted, as in the registration form. Same markup as the checkbox above. %>
+          <label class="form__wrapper-checkbox-label">
+            <%= check_box_tag :tos_agreement, "1", false, id: "meeting-#{registration_action}-tos-agreement-#{model.id}", required: true %>
+            <%= t("decidim.forms.questionnaires.show.tos_agreement") %>
+          </label>
+          <div class="meeting__registration-modal__terms"><%= registration_terms_text %></div>
         </div>
       </div>
     </div>
