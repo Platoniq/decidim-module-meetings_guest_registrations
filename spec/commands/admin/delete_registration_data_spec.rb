@@ -69,5 +69,22 @@ module Decidim::MeetingsGuestRegistrations::Admin
     it "does not e-mail the guests" do
       expect { command.call }.not_to have_enqueued_mail
     end
+
+    context "when the meeting is full and has a waiting list" do
+      before do
+        meeting.update!(available_slots: meeting.registrations.count, reserved_slots: 0, start_time: 1.week.from_now, end_time: 1.week.from_now + 2.hours)
+        create(:registration, meeting:, status: :waiting_list)
+      end
+
+      it "promotes the waiting list to the freed slots" do
+        expect { command.call }.to have_enqueued_job(Decidim::Meetings::PromoteFromWaitlistJob).with(meeting.id)
+      end
+
+      it "does not promote anybody once the meeting has started" do
+        meeting.update!(start_time: 1.hour.ago, end_time: 1.hour.from_now)
+
+        expect { command.call }.not_to have_enqueued_job(Decidim::Meetings::PromoteFromWaitlistJob)
+      end
+    end
   end
 end
