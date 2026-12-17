@@ -36,6 +36,22 @@ describe "Registrations of signed in users without a registration form" do
       expect(response).to redirect_to(meeting_path)
       expect(flash[:alert]).to eq("You have to accept the terms and conditions to register.")
     end
+
+    context "when the registration period is over" do
+      before { meeting.update!(registrations_end_at: 1.day.ago) }
+
+      it "does not register the user" do
+        expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { tos_agreement: "1" } }
+          .not_to change(meeting.registrations, :count)
+      end
+
+      it "registers an invited user" do
+        create(:invite, meeting:, user:)
+
+        expect { post router.meeting_registration_path(meeting_id: meeting.id), params: { tos_agreement: "1" } }
+          .to change(meeting.registrations, :count).by(1)
+      end
+    end
   end
 
   describe "POST join_waitlist" do

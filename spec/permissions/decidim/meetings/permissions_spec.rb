@@ -69,6 +69,30 @@ describe Decidim::Meetings::Permissions do
 
       it { is_expected.to be(false) }
     end
+
+    context "with the register action" do
+      let(:action) { :register }
+
+      it { is_expected.to be(true) }
+
+      context "when it is before the start of the registrations" do
+        before { meeting.update!(registrations_start_at: 1.hour.from_now) }
+
+        it { is_expected.to be(false) }
+      end
+
+      context "when it is after the end of the registrations" do
+        before { meeting.update!(registrations_end_at: 1.hour.ago) }
+
+        it { is_expected.to be(false) }
+
+        context "with an invited user" do
+          before { create(:invite, meeting:, user:) }
+
+          it { is_expected.to be(true) }
+        end
+      end
+    end
   end
 
   context "when cancelling a guest registration" do

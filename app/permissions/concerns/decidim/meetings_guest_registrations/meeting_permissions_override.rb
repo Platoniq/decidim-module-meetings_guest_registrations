@@ -20,6 +20,13 @@ module Decidim
         user.present? && meeting.registrations_period_open? && super
       end
 
+      # `register` is the core `create` action, used by the registration modal
+      # and by the "Join" link of the invitation e-mails. Outside the
+      # registration period only invited users can register.
+      def can_register?
+        super && (meeting.registrations_period_open? || meeting.invites.exists?(user:))
+      end
+
       def can_leave?
         user.present? && super
       end
