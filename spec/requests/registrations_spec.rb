@@ -54,6 +54,32 @@ describe "Registrations of signed in users without a registration form" do
     end
   end
 
+  describe "GET create, the Join link of the invitation e-mails" do
+    let(:join_link) { router.meeting_registration_path(meeting_id: meeting.id) }
+
+    context "with an invited user" do
+      let!(:invite) { create(:invite, meeting:, user:, sent_at: 1.day.ago) }
+
+      it "registers the user and accepts the invitation" do
+        expect { get join_link }.to change(meeting.registrations, :count).by(1)
+
+        expect(invite.reload.accepted_at).to be_present
+      end
+
+      it "registers the user when the registration period is over" do
+        meeting.update!(registrations_end_at: 1.day.ago)
+
+        expect { get join_link }.to change(meeting.registrations, :count).by(1)
+      end
+    end
+
+    it "does not register a user without an invitation" do
+      expect { get join_link }.not_to change(meeting.registrations, :count)
+
+      expect(flash[:alert]).to eq("You have to accept the terms and conditions to register.")
+    end
+  end
+
   describe "POST join_waitlist" do
     let(:available_slots) { 1 }
 
