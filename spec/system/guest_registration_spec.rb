@@ -135,6 +135,24 @@ describe "Guest registration" do
     end
   end
 
+  context "when the registration form has a mandatory single option question" do
+    let(:registration_form_enabled) { true }
+    let!(:question) { create(:questionnaire_question, questionnaire: meeting.questionnaire, question_type: :single_option, mandatory: true, body: { en: "Will you come with a companion?" }) }
+    let!(:yes_option) { create(:response_option, question:, body: { en: "Yes" }) }
+    let!(:no_option) { create(:response_option, question:, body: { en: "No" }) }
+
+    it "saves the chosen option" do
+      visit Decidim::EngineRouter.main_proxy(component).new_meeting_guest_registration_path(meeting_id: meeting.id)
+
+      choose "No"
+      fill_in_guest_form
+      click_on "Register"
+
+      expect(page).to have_content("Your registration has been confirmed")
+      expect(meeting.questionnaire.responses.last.choices.map(&:response_option)).to eq([no_option])
+    end
+  end
+
   context "when there are no slots left" do
     let(:available_slots) { 1 }
 

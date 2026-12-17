@@ -33,7 +33,7 @@ module Decidim
       def create
         enforce_permission_to(:join_as_guest, :meeting, meeting:)
 
-        @form = form(Decidim::MeetingsGuestRegistrations::GuestRegistrationForm).from_params(params, meeting:, session_token: new_session_token, ip_hash:)
+        @form = form(Decidim::MeetingsGuestRegistrations::GuestRegistrationForm).from_params(guest_registration_params, meeting:, session_token: new_session_token, ip_hash:)
 
         Decidim::MeetingsGuestRegistrations::JoinMeetingAsGuest.call(meeting, @form) do
           # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.create.success")
@@ -167,6 +167,19 @@ module Decidim
 
       # Every guest gets its own token to link the registration form
       # responses with the registration.
+      # The core partials of the choice questions (single and multiple option,
+      # matrix, sorting) name their fields "questionnaire[responses][...]",
+      # not after this form, so those responses are moved into it.
+      def guest_registration_params
+        questionnaire_responses = params.dig(:questionnaire, :responses)
+        return params if questionnaire_responses.blank?
+
+        merged = params.to_unsafe_h
+        merged[:guest_registration] ||= {}
+        merged[:guest_registration][:responses] = (merged.dig(:guest_registration, :responses) || {}).deep_merge(questionnaire_responses.to_unsafe_h)
+        merged
+      end
+
       def new_session_token
         @new_session_token ||= SecureRandom.hex(16)
       end
