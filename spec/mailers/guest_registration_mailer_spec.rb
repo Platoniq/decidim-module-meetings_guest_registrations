@@ -32,6 +32,11 @@ module Decidim::MeetingsGuestRegistrations
         expect(CGI.unescape(html)).to include("token=#{guest.cancellation_token}")
       end
 
+      it "includes the link to turn off the notifications next to the cancellation link" do
+        expect(CGI.unescape(html)).to include("guest_registration/notifications?token=#{guest.notifications_token}")
+        expect(html.index("notifications?token")).to be > html.index("cancel?token")
+      end
+
       it "does not include the QR when registration codes are disabled" do
         component.update!(settings: { registration_code_enabled: false })
 
@@ -73,6 +78,12 @@ module Decidim::MeetingsGuestRegistrations
       before do
         organization.update!(time_zone: "Madrid")
         meeting.update!(start_time: Time.utc(2030, 7, 10, 16, 0), end_time: Time.utc(2030, 7, 10, 18, 0))
+      end
+
+      it "is not sent when the guest turned off the notifications" do
+        guest.update!(notifications_enabled: false)
+
+        expect(mail.message).to be_a(ActionMailer::Base::NullMail)
       end
 
       it "shows the time in the organization time zone" do

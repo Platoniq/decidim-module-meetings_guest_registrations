@@ -1,0 +1,41 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render "decidim/meetings_guest_registrations/admin/registration_form/tabs_menu" %>
+
+<% if @participants.empty? %>
+  <%= cell("decidim/announcement", { body: t("decidim.meetings_guest_registrations.admin.registration_form_responses.index.empty") }) %>
+<% else %>
+  <div class="card 2xl:mr-80 mt-8" id="responses">
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th class="!text-left"><%= t("decidim.meetings_guest_registrations.admin.registration_form_responses.name") %></th>
+            <th><%= t("user_status", scope: "decidim.forms.user_responses_serializer") %></th>
+            <th><%= t("completion", scope: "decidim.forms.user_responses_serializer") %></th>
+            <th><%= t("created_at", scope: "decidim.forms.user_responses_serializer") %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @participants.each_with_index do |participant, idx| %>
+            <tr data-session-token="<%= participant.session_token %>">
+              <td data-label="#"><%= idx + 1 + page_offset %></td>
+              <td data-label="<%= t("decidim.meetings_guest_registrations.admin.registration_form_responses.name") %>" class="!text-left">
+                <%= link_to participant.name.presence || "-", meeting_registrations_form_response_path(meeting_id: meeting.id, id: participant.session_token) %>
+              </td>
+              <td data-label="<%= t("user_status", scope: "decidim.forms.user_responses_serializer") %>"><%= participant.status %></td>
+              <td data-label="<%= t("completion", scope: "decidim.forms.user_responses_serializer") %>"><%= display_percentage(participant.completion) %></td>
+              <td data-label="<%= t("created_at", scope: "decidim.forms.user_responses_serializer") %>"><%= l participant.responded_at, format: :short %></td>
+              <td class="table-list__actions">
+                <%= icon_link_to "eye-line", meeting_registrations_form_response_path(meeting_id: meeting.id, id: participant.session_token), t("decidim.meetings_guest_registrations.admin.registration_form_responses.show_response"), class: "action-icon--show" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <%= decidim_paginate @query %>
+<% end %>

@@ -17,8 +17,7 @@ describe "Guest registration" do
            available_slots:,
            reserved_slots: 0,
            registration_terms: { en: "The registration terms" },
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "The data protection text" })
+           guest_registrations_enabled: true)
   end
 
   def visit_meeting
@@ -28,9 +27,7 @@ describe "Guest registration" do
   def fill_in_guest_form(email: "ana@example.org")
     fill_in "Name and surname", with: "Ana Guest"
     fill_in "Email", with: email
-    fill_in "Phone", with: "+34 600 123 456"
-    check "I have read and accept the data protection information"
-    check "I accept the registration terms"
+    check "I have read and understood the privacy policy and I accept the processing of my data."
   end
 
   before do
@@ -41,9 +38,9 @@ describe "Guest registration" do
     visit_meeting
     click_on "Register"
 
-    expect(page).to have_content("Register to the meeting")
-    expect(page).to have_content("The data protection text")
-    expect(page).to have_content("The registration terms")
+    expect(page).to have_content("Name and surname")
+    expect(page).to have_css(".guest-registration-form__terms input[type=checkbox]", count: 1)
+    expect(page).to have_css(".guest-registration-form__terms label + .editor-content", text: "The registration terms")
 
     fill_in_guest_form
     perform_enqueued_jobs do
@@ -111,7 +108,7 @@ describe "Guest registration" do
 
     visit Decidim::EngineRouter.main_proxy(component).new_meeting_guest_registration_path(meeting_id: meeting.id)
 
-    expect(page).to have_content("Registrations without an account are not available for this meeting")
+    expect(page).to have_content("Unregistered users cannot register to this meeting")
     expect(page).to have_current_path(resource_locator(meeting).path)
   end
 
@@ -135,6 +132,24 @@ describe "Guest registration" do
 
       expect(page).to have_content("Your registration has been confirmed")
       expect(meeting.questionnaire.responses.last.body).to eq("To learn")
+    end
+  end
+
+  context "when the registration form has a mandatory single option question" do
+    let(:registration_form_enabled) { true }
+    let!(:question) { create(:questionnaire_question, questionnaire: meeting.questionnaire, question_type: :single_option, mandatory: true, body: { en: "Will you come with a companion?" }) }
+    let!(:yes_option) { create(:response_option, question:, body: { en: "Yes" }) }
+    let!(:no_option) { create(:response_option, question:, body: { en: "No" }) }
+
+    it "saves the chosen option" do
+      visit Decidim::EngineRouter.main_proxy(component).new_meeting_guest_registration_path(meeting_id: meeting.id)
+
+      choose "No"
+      fill_in_guest_form
+      click_on "Register"
+
+      expect(page).to have_content("Your registration has been confirmed")
+      expect(meeting.questionnaire.responses.last.choices.map(&:response_option)).to eq([no_option])
     end
   end
 
@@ -164,16 +179,30 @@ describe "Guest registration" do
 
     before { login_as user, scope: :user }
 
-    it "keeps the regular flow" do
+    it "keeps the regular flow, accepting the terms" do
       visit_meeting
       click_on "Register"
 
       within "#meeting-registration-confirm-#{meeting.id}" do
+        expect(page).to have_content("The registration terms")
+        check "By participating you accept its Terms of Service"
         click_on "Confirm"
       end
 
       expect(page).to have_content("You have joined the meeting successfully")
       expect(meeting.registrations.last.user).to eq(user)
+    end
+
+    it "does not register without accepting the terms" do
+      visit_meeting
+      click_on "Register"
+
+      within "#meeting-registration-confirm-#{meeting.id}" do
+        click_on "Confirm"
+        expect(page).to have_field("By participating you accept its Terms of Service", checked: false)
+      end
+
+      expect(meeting.registrations.count).to eq(0)
     end
 
     it "is redirected from the guest form" do

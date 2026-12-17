@@ -13,11 +13,18 @@ module Decidim
       private
 
       def can_join?
-        user.present? && super
+        user.present? && meeting.registrations_period_open? && super
       end
 
       def can_join_waitlist?
-        user.present? && super
+        user.present? && meeting.registrations_period_open? && super
+      end
+
+      # `register` is the core `create` action, used by the registration modal
+      # and by the "Join" link of the invitation e-mails. Outside the
+      # registration period only invited users can register.
+      def can_register?
+        super && (meeting.registrations_period_open? || meeting.invites.exists?(user:))
       end
 
       def can_leave?
@@ -41,6 +48,14 @@ module Decidim
         return false unless guest_registration.decidim_meeting_id == meeting.id
 
         guest_registration.cancellable?
+      end
+
+      # The guest registration comes from a signed notifications token.
+      def can_disable_guest_notifications?
+        guest_registration = context[:guest_registration]
+        return false if meeting.blank? || guest_registration.blank?
+
+        guest_registration.decidim_meeting_id == meeting.id
       end
     end
   end

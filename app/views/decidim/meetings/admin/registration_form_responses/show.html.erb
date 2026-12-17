@@ -1,0 +1,39 @@
+<% add_decidim_page_title(t(".title")) %>
+
+<%= render "decidim/meetings_guest_registrations/admin/registration_form/tabs_menu" do %>
+  <%= link_to t("actions.back", scope: "decidim.forms.admin.questionnaires.responses"), meeting_registrations_form_responses_path(meeting_id: meeting.id), class: "button button__sm button__transparent-secondary back" %>
+<% end %>
+
+<div class="card 2xl:mr-80 mt-8" id="response">
+  <div class="card-section">
+    <div class="table-stacked">
+      <table class="table-list">
+        <thead>
+          <tr>
+            <th class="!text-left"><%= t("decidim.meetings_guest_registrations.admin.registration_form_responses.name") %></th>
+            <th class="!text-left"><%= t("decidim.meetings_guest_registrations.admin.registration_form_responses.email") %></th>
+            <th><%= t("user_status", scope: "decidim.forms.user_responses_serializer") %></th>
+            <th><%= t("completion", scope: "decidim.forms.user_responses_serializer") %></th>
+            <th><%= t("created_at", scope: "decidim.forms.user_responses_serializer") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="!text-left"><%= @participant.name.presence || "-" %></td>
+            <td class="!text-left"><%= @participant.email.presence || "-" %></td>
+            <td><%= @participant.status %></td>
+            <td><%= display_percentage(@participant.completion) %></td>
+            <td><%= l @participant.responded_at, format: :short %></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dl class="p-4 [&_ul]:list-disc [&_ul]:pl-4">
+      <% @participant.responses.each do |response| %>
+        <dt class="font-semibold"><%= response.question %></dt>
+        <dd><%= response.body %></dd>
+      <% end %>
+    </dl>
+  </div>
+</div>

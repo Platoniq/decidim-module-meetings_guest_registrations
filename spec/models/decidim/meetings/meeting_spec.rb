@@ -5,8 +5,33 @@ require "spec_helper"
 describe Decidim::Meetings::Meeting do
   subject(:meeting) do
     create(:meeting, :published, :with_registrations_enabled,
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "Privacy" })
+           guest_registrations_enabled: true)
+  end
+
+  describe "#registrations_period_open?" do
+    it "is open without dates" do
+      expect(meeting).to be_registrations_period_open
+    end
+
+    it "is closed before the start" do
+      meeting.update!(registrations_start_at: 1.hour.from_now)
+      expect(meeting).not_to be_registrations_period_open
+    end
+
+    it "is closed after the end" do
+      meeting.update!(registrations_end_at: 1.hour.ago)
+      expect(meeting).not_to be_registrations_period_open
+    end
+
+    it "is open between the dates" do
+      meeting.update!(registrations_start_at: 1.hour.ago, registrations_end_at: 1.hour.from_now)
+      expect(meeting).to be_registrations_period_open
+    end
+
+    it "does not let guests register outside the period" do
+      meeting.update!(registrations_end_at: 1.hour.ago)
+      expect(meeting).not_to be_can_be_joined_by_guest
+    end
   end
 
   describe "#guest_registrations_allowed?" do
@@ -94,8 +119,8 @@ describe Decidim::Meetings::Meeting do
     end
   end
 
-  it "keeps the privacy text translatable" do
-    expect(meeting.guest_registrations_privacy_text["en"]).to eq("Privacy")
+  it "has no data protection text of its own" do
+    expect(meeting).not_to respond_to(:guest_registrations_privacy_text)
   end
 
   it "keeps public participants out of guests" do

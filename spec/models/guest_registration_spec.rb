@@ -17,11 +17,10 @@ module Decidim::MeetingsGuestRegistrations
     end
 
     it "stores the personal data encrypted" do
-      raw = described_class.connection.select_one("SELECT name, email, phone FROM decidim_meetings_guest_registrations WHERE id = #{guest.id}")
+      raw = described_class.connection.select_one("SELECT name, email FROM decidim_meetings_guest_registrations WHERE id = #{guest.id}")
 
       expect(raw["email"]).not_to include("Example.org")
       expect(raw["name"]).not_to eq(guest.name)
-      expect(raw["phone"]).not_to include("600")
       expect(described_class.find(guest.id).email).to eq("Ana@Example.org")
     end
 
@@ -49,9 +48,8 @@ module Decidim::MeetingsGuestRegistrations
       expect(guest.reload.name).to eq("Ana Bcc: evil@example.org")
     end
 
-    it "validates the email and phone format" do
+    it "validates the email format" do
       expect(build(:guest_registration, email: "not-an-email")).not_to be_valid
-      expect(build(:guest_registration, phone: "abc")).not_to be_valid
     end
 
     describe "cancellation token" do

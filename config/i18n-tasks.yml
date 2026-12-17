@@ -12,6 +12,7 @@ data:
 search:
   paths:
     - app
+    - lib
   strict: false
 
 # The overridden core views use core keys, which live in decidim-meetings.

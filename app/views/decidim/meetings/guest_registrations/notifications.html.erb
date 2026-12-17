@@ -1,0 +1,21 @@
+<% add_decidim_page_title(t("decidim.meetings_guest_registrations.guest_registrations.notifications.title")) %>
+
+<%= render layout: "layouts/decidim/shared/layout_center" do %>
+  <div class="text-center py-10">
+    <h1 class="title-decorator inline-block text-left">
+      <%= t("decidim.meetings_guest_registrations.guest_registrations.notifications.title") %>
+    </h1>
+  </div>
+
+  <div class="form__wrapper">
+    <p><%= t("decidim.meetings_guest_registrations.guest_registrations.notifications.body_html", title: present(meeting).title(html_escape: true)) %></p>
+  </div>
+
+  <%= button_to disable_notifications_meeting_guest_registration_path(meeting_id: meeting.id, token: params[:token]), method: :post, class: "button button__sm md:button__lg button__secondary", form: { class: "form__wrapper-block" } do %>
+    <span><%= t("decidim.meetings_guest_registrations.guest_registrations.notifications.confirm") %></span>
+  <% end %>
+
+  <div class="form__wrapper-block">
+    <%= link_to t("decidim.meetings_guest_registrations.guest_registrations.new.back"), Decidim::ResourceLocatorPresenter.new(meeting).path, class: "button button__sm md:button__lg button__text-secondary" %>
+  </div>
+<% end %>

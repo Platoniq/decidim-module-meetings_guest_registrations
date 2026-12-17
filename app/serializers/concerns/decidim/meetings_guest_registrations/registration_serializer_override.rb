@@ -15,7 +15,6 @@ module Decidim
             name: resource.participant_name,
             email: resource.participant_email
           },
-          phone: resource.participant_phone,
           registration_type: resource.guest? ? "guest" : "user",
           status: resource.status,
           registration_form_responses: serialize_responses

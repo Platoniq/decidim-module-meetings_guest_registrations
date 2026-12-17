@@ -12,7 +12,6 @@ FactoryBot.define do
 
     name { Faker::Name.name }
     email { Faker::Internet.email }
-    phone { "+34 600 123 456" }
     locale { "en" }
     session_token { SecureRandom.hex(16) }
 

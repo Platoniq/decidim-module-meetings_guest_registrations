@@ -16,7 +16,7 @@ module Decidim
       helper Decidim::TranslationsHelper
       helper Decidim::ApplicationHelper
 
-      helper_method :cancel_url, :online_meeting_url, :reminder_custom_message
+      helper_method :cancel_url, :notifications_url, :online_meeting_url, :reminder_custom_message
 
       # Registration confirmed, either right away or after being promoted
       # from the waiting list.
@@ -38,14 +38,14 @@ module Decidim
       end
 
       def meeting_updated(guest_registration_id)
-        with_guest(guest_registration_id) do
+        with_guest(guest_registration_id, notification: true) do
           add_calendar_attachment
           deliver(:meeting_updated)
         end
       end
 
       def reminder(guest_registration_id)
-        with_guest(guest_registration_id) do
+        with_guest(guest_registration_id, notification: true) do
           add_calendar_attachment
           deliver(:reminder)
         end
@@ -77,9 +77,13 @@ module Decidim
       # An unpublished component or space does not stop them, so a guest
       # promoted from the waiting list meanwhile knows they have a place (as
       # users do).
-      def with_guest(guest_registration_id, &)
+      #
+      # The notifications about the meeting (changes and reminder) are not
+      # sent to guests who turned them off.
+      def with_guest(guest_registration_id, notification: false, &)
         @guest_registration = GuestRegistration.includes(:registration, :meeting).find_by(id: guest_registration_id)
         return if @guest_registration.blank?
+        return if notification && !@guest_registration.notifications_enabled?
         return unless NotifyGuestsJob.meeting_active?(@guest_registration.meeting)
 
         @registration = @guest_registration.registration
@@ -133,6 +137,17 @@ module Decidim
         Decidim::EngineRouter.main_proxy(@meeting.component).cancel_meeting_guest_registration_url(
           meeting_id: @meeting.id,
           token: @guest_registration.cancellation_token,
+          host: @organization.host
+        )
+      end
+
+      # Only the e-mails about an existing registration show the link.
+      def notifications_url
+        return if @guest_registration.blank?
+
+        Decidim::EngineRouter.main_proxy(@meeting.component).notifications_meeting_guest_registration_url(
+          meeting_id: @meeting.id,
+          token: @guest_registration.notifications_token,
           host: @organization.host
         )
       end

@@ -9,9 +9,6 @@ module Decidim
 
         prepended do
           attribute :guest_registrations_enabled, :boolean, default: false
-          translatable_attribute :guest_registrations_privacy_text, Decidim::Attributes::RichText
-
-          validates :guest_registrations_privacy_text, translatable_presence: true, if: :guest_registrations_active?
           validate :guest_registrations_without_verifications, if: :guest_registrations_active?
         end
 

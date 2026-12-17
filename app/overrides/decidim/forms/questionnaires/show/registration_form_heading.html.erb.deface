@@ -1,0 +1,7 @@
+<!-- surround "div.text-center.py-10" -->
+<% if questionnaire_for.is_a?(Decidim::Meetings::Meeting) %>
+  <% add_decidim_page_title(registration_form_title(questionnaire_for)) %>
+  <%= render "decidim/meetings_guest_registrations/shared/registration_form_heading", meeting: questionnaire_for %>
+<% else %>
+  <%= render_original %>
+<% end %>

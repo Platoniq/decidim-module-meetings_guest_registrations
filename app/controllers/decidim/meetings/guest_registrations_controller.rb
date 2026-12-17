@@ -15,13 +15,14 @@ module Decidim
 
       helper Decidim::Forms::ApplicationHelper
       helper Decidim::Meetings::MeetingsHelper
+      helper Decidim::MeetingsGuestRegistrations::RegistrationFormHelper
 
       helper_method :meeting, :guest_registration, :questionnaire, :questionnaire_required?
 
       invisible_captcha only: [:create], on_spam: :spam_detected
 
       before_action :redirect_signed_in_users, only: [:new, :create]
-      before_action :ensure_guest_registration_token, only: [:cancel, :destroy]
+      before_action :ensure_guest_registration_token, only: [:cancel, :destroy, :notifications, :disable_notifications]
 
       def new
         enforce_permission_to(:join_as_guest, :meeting, meeting:)
@@ -32,7 +33,7 @@ module Decidim
       def create
         enforce_permission_to(:join_as_guest, :meeting, meeting:)
 
-        @form = form(Decidim::MeetingsGuestRegistrations::GuestRegistrationForm).from_params(params, meeting:, session_token: new_session_token, ip_hash:)
+        @form = form(Decidim::MeetingsGuestRegistrations::GuestRegistrationForm).from_params(guest_registration_params, meeting:, session_token: new_session_token, ip_hash:)
 
         Decidim::MeetingsGuestRegistrations::JoinMeetingAsGuest.call(meeting, @form) do
           # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.create.success")
@@ -75,6 +76,23 @@ module Decidim
         end
       end
 
+      # Confirmation page of the link to turn off the e-mails about the meeting.
+      # Opening the link changes nothing: some e-mail clients open the links.
+      def notifications
+        enforce_permission_to(:disable_guest_notifications, :meeting, meeting:, guest_registration:)
+      end
+
+      def disable_notifications
+        enforce_permission_to(:disable_guest_notifications, :meeting, meeting:, guest_registration:)
+
+        Decidim::MeetingsGuestRegistrations::DisableGuestNotifications.call(guest_registration) do
+          on(:ok) do
+            flash[:notice] = I18n.t("success", scope: "decidim.meetings_guest_registrations.guest_registrations.disable_notifications")
+            redirect_to meeting_path
+          end
+        end
+      end
+
       private
 
       def meeting
@@ -102,15 +120,22 @@ module Decidim
       def guest_registration
         return @guest_registration if defined?(@guest_registration)
 
-        @guest_registration = Decidim::MeetingsGuestRegistrations::GuestRegistration.find_by_token_for(:guest_cancellation, params[:token].to_s)
+        @guest_registration = Decidim::MeetingsGuestRegistrations::GuestRegistration.find_by_token_for(token_purpose, params[:token].to_s)
         @guest_registration = nil if @guest_registration && @guest_registration.decidim_meeting_id != meeting.id
         @guest_registration
       end
 
+      def token_purpose
+        %w(notifications disable_notifications).include?(action_name) ? :guest_notifications : :guest_cancellation
+      end
+
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.cancel.invalid_token")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.notifications.invalid_token")
       def ensure_guest_registration_token
         return if guest_registration.present?
 
-        flash[:alert] = I18n.t("invalid_token", scope: "decidim.meetings_guest_registrations.guest_registrations.cancel")
+        scope = token_purpose == :guest_notifications ? "notifications" : "cancel"
+        flash[:alert] = I18n.t("invalid_token", scope: "decidim.meetings_guest_registrations.guest_registrations.#{scope}")
         redirect_to meeting_path
       end
 
@@ -127,7 +152,9 @@ module Decidim
       # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.cancel")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.create")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.destroy")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.disable_notifications")
       # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.new")
+      # i18n-tasks-use t("decidim.meetings_guest_registrations.guest_registrations.not_allowed.notifications")
       def user_has_no_permission
         flash[:alert] = I18n.t(action_name, scope: "decidim.meetings_guest_registrations.guest_registrations.not_allowed")
         redirect_to meeting_path
@@ -140,6 +167,19 @@ module Decidim
 
       # Every guest gets its own token to link the registration form
       # responses with the registration.
+      # The core partials of the choice questions (single and multiple option,
+      # matrix, sorting) name their fields "questionnaire[responses][...]",
+      # not after this form, so those responses are moved into it.
+      def guest_registration_params
+        questionnaire_responses = params.dig(:questionnaire, :responses)
+        return params if questionnaire_responses.blank?
+
+        merged = params.to_unsafe_h
+        merged[:guest_registration] ||= {}
+        merged[:guest_registration][:responses] = (merged.dig(:guest_registration, :responses) || {}).deep_merge(questionnaire_responses.to_unsafe_h)
+        merged
+      end
+
       def new_session_token
         @new_session_token ||= SecureRandom.hex(16)
       end

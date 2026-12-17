@@ -12,10 +12,6 @@ module Decidim
         __getobj__.participant_email
       end
 
-      def phone
-        __getobj__.participant_phone
-      end
-
       def registration_type
         I18n.t(__getobj__.guest? ? "guest" : "user", scope: "decidim.meetings_guest_registrations.registration_type")
       end

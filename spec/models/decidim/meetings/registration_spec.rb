@@ -19,7 +19,7 @@ describe Decidim::Meetings::Registration do
 
   it "is not valid with a user and guest data" do
     registration = build(:registration, meeting:, user:)
-    registration.build_guest_registration(meeting:, name: "Ana", email: "ana@example.org", phone: "600123456", locale: "en", session_token: "x")
+    registration.build_guest_registration(meeting:, name: "Ana", email: "ana@example.org", locale: "en", session_token: "x")
 
     expect(registration).not_to be_valid
   end
@@ -50,7 +50,7 @@ describe Decidim::Meetings::Registration do
 
   describe "scopes and participant data" do
     let!(:user_registration) { create(:registration, meeting:, user:) }
-    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org", phone: "+34 600 000 000") }
+    let!(:guest) { create(:guest_registration, meeting:, name: "Ana Guest", email: "ana@example.org") }
 
     it "splits guests and users" do
       expect(meeting.registrations.guests).to eq([guest.registration])
@@ -59,10 +59,8 @@ describe Decidim::Meetings::Registration do
 
     it "returns the participant data" do
       expect(guest.registration.participant_name).to eq("Ana Guest")
-      expect(guest.registration.participant_phone).to eq("+34 600 000 000")
       expect(user_registration.participant_name).to eq(user.name)
       expect(user_registration.participant_email).to eq(user.email)
-      expect(user_registration.participant_phone).to be_nil
     end
   end
 end

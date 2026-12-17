@@ -7,30 +7,20 @@ describe Decidim::Meetings::Admin::MeetingRegistrationsForm do
 
   let(:meeting) { create(:meeting, :published) }
   let(:guest_registrations_enabled) { true }
-  let(:privacy_text) { { en: "Privacy information" } }
   let(:params) do
     {
       registrations_enabled: true,
       available_slots: 10,
       reserved_slots: 0,
       registration_terms: { en: "Terms" },
-      guest_registrations_enabled:,
-      guest_registrations_privacy_text: privacy_text
+      guest_registrations_enabled:
     }
   end
 
   it { is_expected.to be_valid }
 
-  context "without the privacy text" do
-    let(:privacy_text) { { en: "" } }
-
-    it { is_expected.not_to be_valid }
-
-    context "when guest registrations are disabled" do
-      let(:guest_registrations_enabled) { false }
-
-      it { is_expected.to be_valid }
-    end
+  it "does not ask for a data protection text of its own" do
+    expect(form).not_to respond_to(:guest_registrations_privacy_text)
   end
 
   context "when joining requires a verification" do

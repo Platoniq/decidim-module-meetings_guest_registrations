@@ -53,10 +53,6 @@ module Decidim
         guest? ? guest_registration&.email : user&.email
       end
 
-      def participant_phone
-        guest_registration&.phone if guest?
-      end
-
       private
 
       def user_xor_guest
